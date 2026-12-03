@@ -1,0 +1,386 @@
+
+<div class="technology-page">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h1>Technologies</h1>
+      <p>Manage your technology stack and icons.</p>
+    </div>
+
+    <button type="button" class="btn btn-primary" (click)="openCreateForm()">
+      <span class="plus">+</span>
+      Add Technology
+    </button>
+  </header>
+
+  <section class="stats-grid">
+    <article class="stat-card">
+      <div class="stat-icon total-icon">T</div>
+      <div>
+        <span>Total Technologies</span>
+        <h2>{{ technologies.length }}</h2>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon active-icon">✓</div>
+      <div>
+        <span>Active</span>
+        <h2>{{ activeCount }}</h2>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon inactive-icon">–</div>
+      <div>
+        <span>Inactive</span>
+        <h2>{{ inactiveCount }}</h2>
+      </div>
+    </article>
+  </section>
+
+  <section class="content-card">
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          placeholder="Search by name, slug or description..."
+          [(ngModel)]="searchText"
+          (ngModelChange)="applyFilters()"
+        />
+      </div>
+
+      <select
+        class="status-filter"
+        [(ngModel)]="statusFilter"
+        (ngModelChange)="applyFilters()"
+        aria-label="Filter by status"
+      >
+        <option value="all">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+
+      <button type="button" class="btn btn-light" (click)="loadTechnologies()">
+        Refresh
+      </button>
+    </div>
+
+    <div class="alert alert-success" *ngIf="successMessage">
+      <span>{{ successMessage }}</span>
+      <button type="button" (click)="successMessage = ''" aria-label="Dismiss">×</button>
+    </div>
+
+    <div class="alert alert-error" *ngIf="errorMessage && !showForm && !showDeleteDialog">
+      <span>{{ errorMessage }}</span>
+      <button type="button" (click)="errorMessage = ''" aria-label="Dismiss">×</button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+      <span class="spinner"></span>
+      <p>Loading technologies...</p>
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>TECHNOLOGY</th>
+            <th>SLUG</th>
+            <th>DESCRIPTION</th>
+            <th>ORDER</th>
+            <th>STATUS</th>
+            <th class="actions-heading">ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of filteredTechnologies; trackBy: trackById">
+            <td>
+              <div class="technology-info">
+                <div class="technology-icon">
+                  <img
+                    *ngIf="item.iconUrl"
+                    [src]="getIconUrl(item.iconUrl)"
+                    [alt]="item.name + ' icon'"
+                  />
+                  <span *ngIf="!item.iconUrl">
+                    {{ item.name.charAt(0).toUpperCase() }}
+                  </span>
+                </div>
+
+                <div class="technology-name">
+                  <strong>{{ item.name }}</strong>
+                  <small>ID: {{ item.technologyId }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <code class="slug">{{ item.slug }}</code>
+            </td>
+
+            <td>
+              <span class="description-text">
+                {{ item.description || '—' }}
+              </span>
+            </td>
+
+            <td>
+              <span class="order-badge">{{ item.displayOrder }}</span>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.status-active]="item.isActive"
+                [class.status-inactive]="!item.isActive"
+              >
+                <span class="status-dot"></span>
+                {{ item.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <button
+                  type="button"
+                  class="icon-button edit-button"
+                  title="Edit technology"
+                  aria-label="Edit technology"
+                  (click)="openEditForm(item)"
+                >✎</button>
+
+                <button
+                  type="button"
+                  class="icon-button toggle-button"
+                  [title]="item.isActive ? 'Deactivate' : 'Activate'"
+                  [attr.aria-label]="item.isActive ? 'Deactivate technology' : 'Activate technology'"
+                  (click)="toggleStatus(item)"
+                >{{ item.isActive ? '◉' : '○' }}</button>
+
+                <button
+                  type="button"
+                  class="icon-button delete-button"
+                  title="Delete technology"
+                  aria-label="Delete technology"
+                  (click)="requestDelete(item)"
+                >×</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="filteredTechnologies.length === 0">
+            <td colspan="6">
+              <div class="empty-state">
+                <div class="empty-icon">T</div>
+                <h3>No technologies found</h3>
+                <p>
+                  {{
+                    searchText || statusFilter !== 'all'
+                      ? 'Try changing your search or filter.'
+                      : 'Add your first technology to get started.'
+                  }}
+                </p>
+                <button
+                  *ngIf="!searchText && statusFilter === 'all'"
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="openCreateForm()"
+                >
+                  Add Technology
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="table-footer" *ngIf="!loading">
+      Showing {{ filteredTechnologies.length }} of {{ technologies.length }} technologies
+    </footer>
+
+  </section>
+</div>
+
+<!-- Add / Edit Technology Modal -->
+<div class="modal-backdrop" *ngIf="showForm" (click)="closeForm()">
+  <section
+    class="modal-card"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="isEditMode ? 'Edit technology' : 'Add technology'"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="modal-header">
+      <div>
+        <span class="eyebrow">{{ isEditMode ? 'UPDATE RECORD' : 'NEW RECORD' }}</span>
+        <h2>{{ isEditMode ? 'Edit Technology' : 'Add Technology' }}</h2>
+        <p>Enter the technology details below.</p>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Close"
+        [disabled]="saving"
+        (click)="closeForm()"
+      >×</button>
+    </header>
+
+    <form #technologyForm="ngForm" (ngSubmit)="saveTechnology()">
+      <div class="modal-body">
+
+        <div class="form-group">
+          <label for="technologyName">Technology Name <span class="required">*</span></label>
+          <input
+            id="technologyName"
+            type="text"
+            name="name"
+            [(ngModel)]="form.name"
+            placeholder="e.g. Angular"
+            required
+            maxlength="150"
+            #nameInput="ngModel"
+          />
+          <small class="field-error" *ngIf="nameInput.invalid && nameInput.touched">
+            Technology name is required.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="technologyDescription">Description</label>
+          <textarea
+            id="technologyDescription"
+            name="description"
+            [(ngModel)]="form.description"
+            placeholder="Enter technology description..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="displayOrder">Display Order <span class="required">*</span></label>
+          <input
+            id="displayOrder"
+            type="number"
+            name="displayOrder"
+            [(ngModel)]="form.displayOrder"
+            min="0"
+            step="1"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="iconFile">Technology Icon</label>
+
+          <div class="upload-area">
+            <div class="upload-preview">
+              <img *ngIf="iconPreview" [src]="iconPreview" alt="Icon preview" />
+              <span *ngIf="!iconPreview">ICON</span>
+            </div>
+
+            <div class="upload-content">
+              <label class="upload-button" for="iconFile">Choose Icon</label>
+              <input
+                id="iconFile"
+                type="file"
+                accept=".png,.jpg,.jpeg,.webp,.svg"
+                (change)="onIconSelected($event)"
+              />
+              <small>PNG, JPG, JPEG, WEBP or SVG · Max 2 MB</small>
+              <small *ngIf="selectedIcon">Selected: {{ selectedIcon.name }}</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group status-form-group" *ngIf="isEditMode">
+          <label class="switch-label">
+            <span>
+              <strong>Active Status</strong>
+              <small>Enable or disable this technology.</small>
+            </span>
+            <input
+              type="checkbox"
+              name="isActive"
+              [(ngModel)]="form.isActive"
+            />
+            <span class="switch"></span>
+          </label>
+        </div>
+
+        <div class="alert alert-error" *ngIf="errorMessage">
+          <span>{{ errorMessage }}</span>
+          <button type="button" (click)="errorMessage = ''" aria-label="Dismiss">×</button>
+        </div>
+
+      </div>
+
+      <footer class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-light"
+          [disabled]="saving"
+          (click)="closeForm()"
+        >Cancel</button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="saving || technologyForm.invalid"
+        >
+          <span *ngIf="saving" class="button-spinner"></span>
+          {{
+            saving
+              ? 'Saving...'
+              : isEditMode
+                ? 'Save Changes'
+                : 'Create Technology'
+          }}
+        </button>
+      </footer>
+    </form>
+  </section>
+</div>
+
+<!-- Delete Confirmation -->
+<div class="modal-backdrop" *ngIf="showDeleteDialog" (click)="cancelDelete()">
+  <section
+    class="confirm-card"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="deleteTitle"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="confirm-icon">!</div>
+    <h2 id="deleteTitle">Delete Technology?</h2>
+    <p>
+      Are you sure you want to delete
+      <strong>{{ selectedTechnology?.name }}</strong>?
+      This will soft-delete the technology.
+    </p>
+
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-light"
+        [disabled]="deleting"
+        (click)="cancelDelete()"
+      >Cancel</button>
+
+      <button
+        type="button"
+        class="btn btn-danger"
+        [disabled]="deleting"
+        (click)="confirmDelete()"
+      >
+        {{ deleting ? 'Deleting...' : 'Confirm Delete' }}
+      </button>
+    </div>
+  </section>
+</div>

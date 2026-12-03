@@ -1,0 +1,281 @@
+
+<div class="projects-page">
+
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">Admin <span>/</span> Projects</div>
+      <h1>Projects Management</h1>
+      <p>Manage portfolio projects displayed on your website.</p>
+    </div>
+
+    <button class="primary-button" type="button"
+      (click)="openCreateForm()" [disabled]="isLoading">
+      ＋ Add New Project
+    </button>
+  </header>
+
+  <div class="alert error-alert" *ngIf="errorMessage" role="alert">
+    {{ errorMessage }}
+    <button type="button" (click)="errorMessage = ''">×</button>
+  </div>
+
+  <div class="alert success-alert" *ngIf="successMessage" role="status">
+    {{ successMessage }}
+    <button type="button" (click)="successMessage = ''">×</button>
+  </div>
+
+  <section class="summary-cards">
+    <article class="summary-card">
+      <span class="summary-icon">▤</span>
+      <div><span>Total Projects</span><strong>{{ projects.length }}</strong></div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon active-icon">✓</span>
+      <div><span>Active Projects</span><strong>{{ activeCount }}</strong></div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon inactive-icon">◷</span>
+      <div><span>Inactive Projects</span><strong>{{ inactiveCount }}</strong></div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon featured-icon">★</span>
+      <div><span>Featured Projects</span><strong>{{ featuredCount }}</strong></div>
+    </article>
+  </section>
+
+  <section class="projects-panel">
+    <div class="panel-heading">
+      <div>
+        <h2>All Projects</h2>
+        <p>View, edit and manage your portfolio.</p>
+      </div>
+      <span class="record-count">{{ filteredProjects.length }} records</span>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" [(ngModel)]="searchText"
+        placeholder="Search projects..." aria-label="Search projects">
+
+      <label>
+        Status
+        <select [(ngModel)]="statusFilter" aria-label="Filter project status">
+          <option value="all">All statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </label>
+
+      <button type="button" class="secondary-button"
+        (click)="loadProjects()" [disabled]="isLoading">
+        {{ isLoading ? 'Loading...' : 'Refresh' }}
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>PROJECT</th>
+            <th>CLIENT</th>
+            <th>ORDER</th>
+            <th>FEATURED</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="isLoading && projects.length === 0">
+            <td colspan="6" class="empty-state">Loading projects...</td>
+          </tr>
+
+          <tr *ngFor="let project of filteredProjects; trackBy: trackById">
+            <td>
+              <div class="project-cell">
+                <img *ngIf="project.imageUrl"
+                  [src]="getImageUrl(project.imageUrl)"
+                  [alt]="project.title"
+                  class="project-image">
+
+                <div *ngIf="!project.imageUrl" class="project-placeholder">▤</div>
+
+                <div>
+                  <strong>{{ project.title }}</strong>
+                  <small>{{ project.slug }}</small>
+                  <p>{{ project.shortDescription }}</p>
+                </div>
+              </div>
+            </td>
+
+            <td>{{ project.clientName || '—' }}</td>
+            <td>{{ project.displayOrder }}</td>
+            <td>
+              <span [class.featured-label]="project.isFeatured">
+                {{ project.isFeatured ? '★ Featured' : '—' }}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge"
+                [class.status-active]="project.isActive"
+                [class.status-inactive]="!project.isActive">
+                {{ project.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="action-button edit-action"
+                  (click)="openEditForm(project)" [disabled]="isLoading">
+                  Edit
+                </button>
+                <button type="button" class="action-button status-action"
+                  (click)="toggleStatus(project)" [disabled]="isLoading">
+                  {{ project.isActive ? 'Deactivate' : 'Activate' }}
+                </button>
+                <button type="button" class="action-button delete-action"
+                  (click)="requestDelete(project)" [disabled]="isLoading">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="!isLoading && filteredProjects.length === 0">
+            <td colspan="6" class="empty-state">
+              <h3>No projects found</h3>
+              <p>Try another search or add a new project.</p>
+              <button type="button" class="secondary-button"
+                (click)="openCreateForm()">
+                Add Project
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- Create / Edit project -->
+<div class="modal-backdrop" *ngIf="isFormOpen" (click)="closeForm()">
+  <section class="project-modal" role="dialog" aria-modal="true"
+    aria-labelledby="project-form-title" (click)="$event.stopPropagation()">
+
+    <header class="modal-header">
+      <div>
+        <span class="modal-eyebrow">PROJECT CONFIGURATION</span>
+        <h2 id="project-form-title">
+          {{ isEditing ? 'Edit Project' : 'Add New Project' }}
+        </h2>
+        <p>Enter project details and upload a portfolio image.</p>
+      </div>
+      <button type="button" class="close-button"
+        (click)="closeForm()" [disabled]="isLoading">×</button>
+    </header>
+
+    <form #projectForm="ngForm" (ngSubmit)="saveProject()">
+      <div class="form-body">
+
+        <label class="form-field">
+          <span>Project Title *</span>
+          <input name="title" [(ngModel)]="form.title"
+            required maxlength="200" placeholder="Project title">
+        </label>
+
+        <label class="form-field">
+          <span>Short Description</span>
+          <textarea name="shortDescription"
+            [(ngModel)]="form.shortDescription"
+            rows="2" maxlength="500"
+            placeholder="Brief project summary"></textarea>
+        </label>
+
+        <label class="form-field">
+          <span>Description</span>
+          <textarea name="description" [(ngModel)]="form.description"
+            rows="4" placeholder="Full project description"></textarea>
+        </label>
+
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Client Name</span>
+            <input name="clientName" [(ngModel)]="form.clientName"
+              placeholder="Client name">
+          </label>
+
+          <label class="form-field">
+            <span>Project URL</span>
+            <input name="projectUrl" [(ngModel)]="form.projectUrl"
+              type="url" placeholder="https://example.com">
+          </label>
+
+          <label class="form-field">
+            <span>Display Order</span>
+            <input name="displayOrder" [(ngModel)]="form.displayOrder"
+              type="number" min="0">
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>Project Image (JPG, PNG, WEBP — max 5 MB)</span>
+          <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            (change)="onImageSelected($event)">
+        </label>
+
+        <div class="image-preview" *ngIf="imagePreview">
+          <img [src]="imagePreview" alt="Project image preview">
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" name="isFeatured"
+            [(ngModel)]="form.isFeatured">
+          <span>Featured Project</span>
+        </label>
+
+        <label class="checkbox-field" *ngIf="isEditing">
+          <input type="checkbox" name="isActive"
+            [(ngModel)]="form.isActive">
+          <span>Active Project</span>
+        </label>
+
+        <div class="form-error" *ngIf="errorMessage" role="alert">
+          {{ errorMessage }}
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="secondary-button"
+          (click)="closeForm()" [disabled]="isLoading">
+          Cancel
+        </button>
+        <button type="submit" class="primary-button"
+          [disabled]="isLoading || projectForm.invalid">
+          {{ isLoading ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Project' }}
+        </button>
+      </footer>
+    </form>
+  </section>
+</div>
+
+<!-- Delete confirmation -->
+<div class="modal-backdrop" *ngIf="showDeleteConfirmation"
+  (click)="cancelDelete()">
+  <section class="confirm-modal" role="dialog" aria-modal="true"
+    aria-labelledby="delete-project-title" (click)="$event.stopPropagation()">
+    <div class="confirm-icon">!</div>
+    <h2 id="delete-project-title">Delete this project?</h2>
+    <p>
+      <strong>{{ selectedProject?.title }}</strong> will be soft-deleted.
+      It will no longer appear in the normal project list.
+    </p>
+    <footer class="modal-footer">
+      <button type="button" class="secondary-button"
+        (click)="cancelDelete()" [disabled]="isLoading">
+        Cancel
+      </button>
+      <button type="button" class="danger-button"
+        (click)="confirmDelete()" [disabled]="isLoading">
+        {{ isLoading ? 'Deleting...' : 'Confirm Delete' }}
+      </button>
+    </footer>
+  </section>
+</div>

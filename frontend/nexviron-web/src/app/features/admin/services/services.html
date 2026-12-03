@@ -1,0 +1,399 @@
+
+<div class="services-page">
+
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">Admin <span>/</span> Services</div>
+      <h1>Services Management</h1>
+      <p>Manage the services displayed on your Nexviron website.</p>
+    </div>
+
+    <button
+      class="primary-button"
+      type="button"
+      (click)="openCreateForm()"
+      [disabled]="isLoading">
+      <span class="plus">＋</span> Add New Service
+    </button>
+  </header>
+
+  <!-- Global messages -->
+  <div class="alert error-alert" *ngIf="errorMessage" role="alert">
+    <span>!</span>
+    <p>{{ errorMessage }}</p>
+    <button
+      type="button"
+      aria-label="Dismiss error"
+      (click)="errorMessage = ''">×</button>
+  </div>
+
+  <div class="alert success-alert" *ngIf="successMessage" role="status">
+    {{ successMessage }}
+    <button
+      type="button"
+      aria-label="Dismiss message"
+      (click)="successMessage = ''">×</button>
+  </div>
+
+  <!-- Summary cards -->
+  <section class="summary-cards">
+    <article class="summary-card">
+      <div class="summary-icon all-icon">▤</div>
+      <div>
+        <span>Total Services</span>
+        <strong>{{ services.length }}</strong>
+      </div>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-icon active-icon">✓</div>
+      <div>
+        <span>Active Services</span>
+        <strong>{{ activeCount }}</strong>
+      </div>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-icon inactive-icon">◷</div>
+      <div>
+        <span>Inactive Services</span>
+        <strong>{{ inactiveCount }}</strong>
+      </div>
+    </article>
+  </section>
+
+  <!-- Services list -->
+  <section class="services-panel">
+
+    <div class="panel-heading">
+      <div>
+        <h2>All Services</h2>
+        <p>View, edit and manage your service offerings.</p>
+      </div>
+
+      <span class="record-count">
+        {{ filteredServices.length }} records
+      </span>
+    </div>
+
+    <div class="toolbar">
+      <label class="search-control">
+        <span>⌕</span>
+        <input
+          type="search"
+          placeholder="Search services..."
+          aria-label="Search services"
+          [(ngModel)]="searchText">
+      </label>
+
+      <label class="filter-control">
+        <span>Status</span>
+        <select [(ngModel)]="statusFilter" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </label>
+
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="loadServices()"
+        [disabled]="isLoading">
+        {{ isLoading ? 'Loading...' : 'Refresh' }}
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SERVICE</th>
+            <th>DESCRIPTION</th>
+            <th>STATUS</th>
+            <th class="actions-heading">ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="isLoading && services.length === 0">
+            <td colspan="4">
+              <div class="empty-state">
+                <h3>Loading services...</h3>
+                <p>Please wait while services are fetched from the API.</p>
+              </div>
+            </td>
+          </tr>
+
+          <tr
+            *ngFor="let service of filteredServices; trackBy: trackById">
+
+            <td>
+              <div class="service-cell">
+                <span class="service-icon">
+                  <span *ngIf="service.icon?.toLowerCase() === 'code'">⌘</span>
+                  <span *ngIf="service.icon?.toLowerCase() === 'cloud'">☁</span>
+                  <span *ngIf="service.icon?.toLowerCase() === 'design'">✧</span>
+                  <span *ngIf="service.icon?.toLowerCase() === 'database'">▤</span>
+                  <span
+                    *ngIf="!['code', 'cloud', 'design', 'database'].includes(service.icon?.toLowerCase() ?? '')">
+                    ◇
+                  </span>
+                </span>
+
+                <div>
+                  <strong>{{ service.title }}</strong>
+                  <small>ID: {{ service.serviceId }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td class="description-cell">
+              {{ service.description }}
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.status-active]="service.isActive"
+                [class.status-inactive]="!service.isActive">
+
+                <span class="status-dot"></span>
+                {{ service.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td>
+              <div class="row-actions">
+                <button
+                  type="button"
+                  class="action-button edit-action"
+                  (click)="openEditForm(service)"
+                  [disabled]="isLoading">
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="action-button status-action"
+                  (click)="toggleServiceStatus(service)"
+                  [disabled]="isLoading">
+                  {{ service.isActive ? 'Deactivate' : 'Activate' }}
+                </button>
+
+                <button
+                  type="button"
+                  class="action-button delete-action"
+                  (click)="requestDelete(service)"
+                  [disabled]="isLoading">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="!isLoading && filteredServices.length === 0">
+            <td colspan="4">
+              <div class="empty-state">
+                <div class="empty-icon">▤</div>
+
+                <h3>
+                  {{ searchText || statusFilter !== 'all'
+                    ? 'No matching services'
+                    : 'No services found' }}
+                </h3>
+
+                <p>
+                  {{ searchText || statusFilter !== 'all'
+                    ? 'Try changing your search or status filter.'
+                    : 'Create a service to get started.' }}
+                </p>
+
+                <button
+                  *ngIf="!searchText && statusFilter === 'all'"
+                  type="button"
+                  class="secondary-button"
+                  (click)="openCreateForm()">
+                  Add Your First Service
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span>
+        Showing {{ filteredServices.length }} of {{ services.length }} services
+      </span>
+      <span>Data source: .NET Services API</span>
+    </div>
+  </section>
+</div>
+
+<!-- CREATE / EDIT MODAL -->
+<div
+  class="modal-backdrop"
+  *ngIf="isFormOpen"
+  (click)="closeForm()">
+
+  <section
+    class="service-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="service-form-title"
+    (click)="$event.stopPropagation()">
+
+    <header class="modal-header">
+      <div>
+        <span class="modal-eyebrow">SERVICE CONFIGURATION</span>
+
+        <h2 id="service-form-title">
+          {{ isEditing ? 'Edit Service' : 'Add New Service' }}
+        </h2>
+
+        <p>Enter the service information below.</p>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Close form"
+        (click)="closeForm()">×</button>
+    </header>
+
+    <form
+      (ngSubmit)="saveService()"
+      #serviceForm="ngForm">
+
+      <div class="form-body">
+
+        <label class="form-field">
+          <span>Service Title <b>*</b></span>
+
+          <input
+            type="text"
+            name="title"
+            [(ngModel)]="form.title"
+            placeholder="e.g. Web Application Development"
+            required
+            maxlength="150"
+            [disabled]="isLoading">
+        </label>
+
+        <label class="form-field">
+          <span>Description <b>*</b></span>
+
+          <textarea
+            name="description"
+            [(ngModel)]="form.description"
+            placeholder="Describe this service..."
+            rows="4"
+            required
+            maxlength="1000"
+            [disabled]="isLoading"></textarea>
+        </label>
+
+        <label class="form-field">
+          <span>Display Icon</span>
+
+          <select
+            name="icon"
+            [(ngModel)]="form.icon"
+            [disabled]="isLoading">
+            <option value="code">Software / Code</option>
+            <option value="cloud">Cloud</option>
+            <option value="design">UI / UX Design</option>
+            <option value="database">Database</option>
+          </select>
+        </label>
+
+        <label class="active-toggle">
+          <span class="toggle-copy">
+            <strong>Active Service</strong>
+            <small>Choose whether this service should be active.</small>
+          </span>
+
+          <input
+            type="checkbox"
+            name="isActive"
+            [(ngModel)]="form.isActive"
+            [disabled]="isLoading">
+
+          <span class="toggle-track"></span>
+        </label>
+
+        <div class="form-error" *ngIf="errorMessage" role="alert">
+          {{ errorMessage }}
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="closeForm()"
+          [disabled]="isLoading">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="primary-button"
+          [disabled]="isLoading || serviceForm.invalid">
+          {{
+            isLoading
+              ? 'Saving...'
+              : isEditing
+                ? 'Save Changes'
+                : 'Create Service'
+          }}
+        </button>
+      </footer>
+    </form>
+  </section>
+</div>
+
+<!-- DELETE CONFIRMATION -->
+<div
+  class="modal-backdrop"
+  *ngIf="showDeleteConfirmation"
+  (click)="cancelDelete()">
+
+  <section
+    class="confirm-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-title"
+    (click)="$event.stopPropagation()">
+
+    <div class="confirm-icon">!</div>
+
+    <h2 id="delete-title">Delete this service?</h2>
+
+    <p>
+      Are you sure you want to delete
+      <strong>{{ selectedService?.title }}</strong>?
+      This action should soft-delete the record.
+    </p>
+
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="cancelDelete()"
+        [disabled]="isLoading">
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="danger-button"
+        (click)="confirmDelete()"
+        [disabled]="isLoading">
+        {{ isLoading ? 'Deleting...' : 'Confirm Delete' }}
+      </button>
+    </div>
+  </section>
+</div>

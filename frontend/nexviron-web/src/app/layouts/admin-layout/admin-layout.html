@@ -1,0 +1,116 @@
+
+<div class="admin-shell">
+
+  <aside class="sidebar" [class.sidebar-open]="sidebarOpen">
+    <a routerLink="/" class="brand">
+      <span class="brand-mark">N</span>
+      <span class="brand-text">
+        <strong>Nexviron</strong>
+        <small>TECHNOLOGIES</small>
+      </span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <span class="nav-heading">MAIN MENU</span>
+
+      <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">⌂</span> Dashboard
+      </a>
+
+      <a routerLink="/admin/services" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">◇</span> Services
+      </a>
+
+      <a routerLink="/admin/projects" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">▣</span> Projects
+      </a>
+
+      <a routerLink="/admin/technologies" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">⌘</span> Technologies
+      </a>
+
+      <a routerLink="/admin/team-members" routerLinkActive="active" class="nav-link">
+  <span class="nav-icon">♙</span> Team Members
+</a>
+
+      <a routerLink="/admin/testimonials" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">☆</span> Testimonials
+      </a>
+
+      <span class="nav-heading nav-heading-spaced">BUSINESS</span>
+
+      <a routerLink="/admin/enquiries" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">✉</span> Enquiries
+      </a>
+
+      <a routerLink="/admin/careers" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">▤</span> Careers & Applications
+      </a>
+
+      <span class="nav-heading nav-heading-spaced">PREFERENCES</span>
+
+      <a routerLink="/admin/settings" routerLinkActive="active" class="nav-link">
+        <span class="nav-icon">⚙</span> Website Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-box">
+        <span class="help-mark">?</span>
+        <div>
+          <strong>Need help?</strong>
+          <small>Contact your administrator</small>
+        </div>
+      </div>
+
+      <button type="button" class="signout-link" (click)="logout()">
+        ↪ <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <button
+    *ngIf="sidebarOpen"
+    class="sidebar-overlay"
+    type="button"
+    aria-label="Close sidebar"
+    (click)="closeSidebar()">
+  </button>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-start">
+        <button type="button" class="menu-toggle" (click)="toggleSidebar()">☰</button>
+
+        <label class="search-box">
+          <span>⌕</span>
+          <input type="search" placeholder="Search anything..." [(ngModel)]="searchText">
+        </label>
+      </div>
+
+      <div class="topbar-end">
+        <a routerLink="/" target="_blank" rel="noopener" class="website-link">
+          View Website ↗
+        </a>
+
+        <button type="button" class="profile-button" (click)="toggleProfileMenu()">
+          <span class="profile-avatar">A</span>
+          <span class="profile-details">
+            <strong>Administrator</strong>
+            <small>Admin Portal</small>
+          </span>
+          <span>⌄</span>
+        </button>
+
+        <div class="profile-dropdown" *ngIf="profileMenuOpen">
+          <a routerLink="/admin/settings" (click)="closeProfileMenu()">Website Settings</a>
+          <button type="button" (click)="logout()">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

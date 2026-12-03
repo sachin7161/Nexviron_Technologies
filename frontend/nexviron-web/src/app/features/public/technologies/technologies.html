@@ -1,0 +1,80 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">OUR TECH STACK</span>
+    <h1>Technologies We <span>Use</span></h1>
+    <p>
+      We leverage modern technologies and tools to build
+      scalable, secure and high-performance digital solutions.
+    </p>
+  </div>
+</section>
+
+<section class="technology-section">
+  <div class="container">
+
+    <div class="technology-heading">
+      <div>
+        <span class="eyebrow">OUR EXPERTISE</span>
+        <h2>Tools Behind <span>Our Solutions</span></h2>
+      </div>
+
+      <input
+        type="search"
+        placeholder="Search technologies..."
+        [(ngModel)]="searchText"
+        (input)="searchTechnologies()">
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading technologies...</p>
+    </div>
+
+    <div class="error-message" *ngIf="!loading && errorMessage">
+      {{ errorMessage }}
+      <button (click)="loadTechnologies()">Try Again</button>
+    </div>
+
+    <div class="technology-grid" *ngIf="!loading && !errorMessage">
+
+      <article class="technology-card"
+        *ngFor="let item of filteredTechnologies; trackBy: trackById">
+
+        <div class="technology-icon">
+
+          <img
+            *ngIf="item.iconUrl"
+            [src]="getIconUrl(item.iconUrl)"
+            [alt]="item.name">
+
+          <span *ngIf="!item.iconUrl">
+            {{ item.name?.charAt(0) }}
+          </span>
+
+        </div>
+
+        <div class="technology-info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+
+      </article>
+
+      <div class="empty-state" *ngIf="filteredTechnologies.length === 0">
+        <h3>No Technologies Found</h3>
+        <p>Try searching with another keyword.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="technology-cta">
+  <div class="container">
+    <span class="eyebrow">LET'S INNOVATE</span>
+    <h2>Have a Technology Challenge?</h2>
+    <p>Let's find the right technology for your next project.</p>
+    <a routerLink="/contact" class="primary-btn">Discuss Your Project ↗</a>
+  </div>
+</section>

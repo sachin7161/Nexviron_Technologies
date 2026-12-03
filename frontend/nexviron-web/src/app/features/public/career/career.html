@@ -1,0 +1,252 @@
+
+<main class="careers-page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+
+    <div class="hero-container">
+
+      <div class="hero-copy">
+        <div class="eyebrow light-eyebrow">
+          <span></span>
+          CAREERS AT NEXVIRON
+        </div>
+
+        <h1>
+          Build Your Future.
+          <span>Build What's Next.</span>
+        </h1>
+
+        <p>
+          Join a team of passionate innovators, problem-solvers and
+          technology enthusiasts. Create meaningful solutions and grow
+          your career with Nexviron.
+        </p>
+
+        <a href="#open-positions" class="gradient-button">
+          Explore Open Positions
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
+          alt="Technology team collaborating at work"
+        />
+
+        <div class="image-overlay"></div>
+
+        <div class="hero-image-caption">
+          <span>✦</span>
+          Grow Together
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro-section">
+    <div class="intro-container">
+
+      <div class="intro-heading">
+        <div class="eyebrow">
+          <span></span>
+          YOUR NEXT CHAPTER
+        </div>
+
+        <h2>
+          Do meaningful work with a team that moves forward.
+        </h2>
+      </div>
+
+      <div class="intro-divider"></div>
+
+      <p>
+        At Nexviron, we believe great technology starts with great people.
+        You will have opportunities to learn, collaborate and contribute
+        to products that make a difference.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section class="jobs-section" id="open-positions">
+    <div class="jobs-container">
+
+      <div class="jobs-heading">
+        <div class="eyebrow">
+          <span></span>
+          JOIN OUR TEAM
+        </div>
+
+        <h2>Explore Open Positions</h2>
+
+        <p>
+          Find a role that matches your skills, interests and ambitions.
+        </p>
+      </div>
+
+      @if (loading) {
+        <div class="loading-state">
+          <span class="loader"></span>
+          <p>Finding opportunities for you...</p>
+        </div>
+      } @else if (errorMessage) {
+        <div class="empty-state">
+          <h3>Unable to load opportunities</h3>
+          <p>{{ errorMessage }}</p>
+          <button class="gradient-button" (click)="loadJobs()">
+            Try Again →
+          </button>
+        </div>
+      } @else if (jobs.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">✦</div>
+          <h3>No Current Openings</h3>
+          <p>
+            There are no active job openings at the moment.
+            Please visit us again soon.
+          </p>
+          <a routerLink="/contact" class="job-link">
+            Contact Us →
+          </a>
+        </div>
+      } @else {
+
+        <div class="job-grid">
+
+          @for (job of jobs; track job.jobPositionId; let i = $index) {
+            <article class="job-card" [style.--card-index]="i">
+
+              <div class="job-icon">
+                @switch (i % 3) {
+                  @case (0) { <span>&lt;/&gt;</span> }
+                  @case (1) { <span>▥</span> }
+                  @default { <span>☁</span> }
+                }
+              </div>
+
+              <div class="job-content">
+
+                <div class="job-title-row">
+                  <h3>{{ job.title }}</h3>
+                  <span class="job-department">
+                    {{ job.department || 'Technology' }}
+                  </span>
+                </div>
+
+                <div class="job-meta">
+                  <span>⌖ {{ job.location || 'Location not specified' }}</span>
+                  <span>▣ {{ job.employmentType }}</span>
+                  <span>▱ {{ job.workMode }}</span>
+                </div>
+
+                <p>{{ job.shortDescription }}</p>
+
+                <div class="job-bottom">
+                  <span class="experience">
+                    {{ job.experience || 'All experience levels' }}
+                  </span>
+
+                  <a
+                    [routerLink]="['/careers', job.slug]"
+                    class="job-link">
+                    View Details <span>→</span>
+                  </a>
+                </div>
+
+              </div>
+            </article>
+          }
+
+        </div>
+      }
+
+    </div>
+  </section>
+
+  <!-- WHY NEXVIRON -->
+  <section class="why-section">
+    <div class="why-container">
+
+      <div class="why-intro">
+        <div class="eyebrow">
+          <span></span>
+          WHY NEXVIRON
+        </div>
+
+        <h2>Grow With Us</h2>
+
+        <p>Build skills, share ideas and make an impact.</p>
+
+        <a routerLink="/about" class="small-button">
+          Learn More →
+        </a>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">▤</div>
+        <h3>Continuous Learning</h3>
+        <p>Work with modern technologies and keep growing.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">♧</div>
+        <h3>Collaborative Culture</h3>
+        <p>Be part of a supportive and innovative team.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">🚀</div>
+        <h3>Meaningful Projects</h3>
+        <p>Contribute to solutions that create real impact.</p>
+      </div>
+
+      <div class="office-image">
+        <img
+          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+          alt="Modern office workspace"
+        />
+        <div class="office-label">
+          NEXVIRON TECHNOLOGIES
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-pattern"></div>
+
+    <div class="cta-container">
+
+      <div class="cta-copy">
+        <div class="eyebrow light-eyebrow">
+          YOUR FUTURE STARTS HERE
+        </div>
+
+        <h2>Ready to make your next move?</h2>
+
+        <p>
+          Explore opportunities and take the next step in your career.
+        </p>
+      </div>
+
+      <a href="#open-positions" class="gradient-button">
+        Explore Open Positions <span>→</span>
+      </a>
+
+      <div class="cta-message">
+        Join Our<br />
+        Innovative Team
+      </div>
+
+    </div>
+  </section>
+
+</main>

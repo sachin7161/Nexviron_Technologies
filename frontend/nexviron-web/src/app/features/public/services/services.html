@@ -1,0 +1,251 @@
+
+<main class="services-page">
+
+  <!-- HERO SECTION -->
+  <section class="services-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-container">
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span></span>
+          OUR SERVICES
+        </div>
+
+        <h1>
+          End-to-End
+          <span>Software Solutions</span>
+          for a Smarter Tomorrow
+        </h1>
+
+        <p>
+          We build practical digital solutions that help businesses
+          work smarter, serve customers better and move forward with confidence.
+        </p>
+
+        <a routerLink="/contact" class="hero-button">
+          Discuss Your Project <span>→</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="assets/images/services-hero.png"
+          alt="Nexviron software development team"
+          class="hero-image">
+
+        <div class="floating-service cloud">
+          <span>☁</span>
+          <small>Cloud Solutions</small>
+        </div>
+
+        <div class="floating-service software">
+          <span>&lt;/&gt;</span>
+          <small>Software Development</small>
+        </div>
+
+        <div class="floating-service web">
+          <span>◎</span>
+          <small>Web Applications</small>
+        </div>
+
+        <div class="floating-service mobile">
+          <span>▯</span>
+          <small>Mobile Applications</small>
+        </div>
+
+        <div class="floating-service database">
+          <span>▤</span>
+          <small>Database Solutions</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTRO SECTION -->
+  <section class="services-intro">
+    <div class="container intro-container">
+
+      <div>
+        <div class="eyebrow">
+          <span></span>
+          WHAT WE DO
+        </div>
+
+        <h2>
+          Technology should solve problems,
+          <span>not create them.</span>
+        </h2>
+      </div>
+
+      <p>
+        Every business has different requirements. We take the time to
+        understand your goals and build technology solutions around the
+        way your business actually works.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- SERVICES LIST -->
+  <section class="services-section" id="our-services">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">
+          <span></span>
+          OUR EXPERTISE
+        </div>
+
+        <h2>What We Can <span>Build For You</span></h2>
+
+        <p>
+          From the first idea to the final product, explore how we can
+          support your next project.
+        </p>
+      </div>
+
+      <div class="loading" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Loading our services...</p>
+      </div>
+
+      <div class="error-message" *ngIf="!loading && errorMessage">
+        <p>{{ errorMessage }}</p>
+        <button (click)="loadServices()">Try Again</button>
+      </div>
+
+      <div class="services-grid" *ngIf="!loading && !errorMessage">
+
+        <article
+          class="service-card"
+          *ngFor="let service of services; trackBy: trackById">
+
+          <div class="card-top">
+            <div class="service-icon">
+              <img
+                *ngIf="service.iconUrl"
+                [src]="service.iconUrl"
+                [alt]="service.name">
+
+              <span *ngIf="!service.iconUrl">✦</span>
+            </div>
+
+            <span class="card-number">
+              {{ service.serviceId | number:'2.0' }}
+            </span>
+          </div>
+
+          <h3>{{ service.name }}</h3>
+
+          <p>
+            {{ service.shortDescription || service.description }}
+          </p>
+
+          <a
+            [routerLink]="['/contact']"
+            [queryParams]="{ service: service.name }"
+            class="service-link">
+            Discuss This Service <span>↗</span>
+          </a>
+
+        </article>
+
+        <div class="empty-state" *ngIf="services.length === 0">
+          <h3>Services Coming Soon</h3>
+          <p>
+            We are preparing our service offerings.
+            Please check back soon.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WORKING APPROACH -->
+  <section class="approach-section">
+    <div class="container approach-container">
+
+      <div class="approach-content">
+        <div class="eyebrow">
+          <span></span>
+          HOW WE WORK
+        </div>
+
+        <h2>
+          A clear process.
+          <span>Work that delivers.</span>
+        </h2>
+
+        <p>
+          Good software starts with understanding the problem.
+          We keep the process practical, collaborative and focused
+          on what your business needs.
+        </p>
+
+        <a routerLink="/contact" class="text-link">
+          Start a Conversation <span>→</span>
+        </a>
+      </div>
+
+      <div class="approach-steps">
+
+        <div class="approach-step">
+          <span class="step-number">01</span>
+          <div>
+            <h3>Understand</h3>
+            <p>We discuss your requirements, goals and challenges.</p>
+          </div>
+        </div>
+
+        <div class="approach-step">
+          <span class="step-number">02</span>
+          <div>
+            <h3>Plan & Build</h3>
+            <p>We turn the agreed requirements into a working solution.</p>
+          </div>
+        </div>
+
+        <div class="approach-step">
+          <span class="step-number">03</span>
+          <div>
+            <h3>Deliver & Support</h3>
+            <p>We help you launch and improve your digital product.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="services-cta">
+    <div class="container cta-container">
+
+      <div>
+        <div class="eyebrow">
+          <span></span>
+          LET'S BUILD SOMETHING
+        </div>
+
+        <h2>Have a project in mind?</h2>
+
+        <p>
+          Tell us what you are working on. Let's find a practical
+          technology solution for your business.
+        </p>
+      </div>
+
+      <a routerLink="/contact" class="cta-button">
+        Talk to Our Team <span>↗</span>
+      </a>
+
+    </div>
+  </section>
+
+</main>

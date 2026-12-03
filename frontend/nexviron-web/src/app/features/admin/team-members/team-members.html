@@ -1,0 +1,455 @@
+
+<div class="team-page">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h1>Team Members</h1>
+      <p>Manage your company team members and their profiles.</p>
+    </div>
+
+    <button type="button" class="btn btn-primary" (click)="openCreateForm()">
+      <span class="plus">+</span>
+      Add Team Member
+    </button>
+  </header>
+
+  <!-- Statistics -->
+  <section class="stats-grid">
+    <article class="stat-card">
+      <div class="stat-icon total-icon">T</div>
+      <div>
+        <span>Total Members</span>
+        <h2>{{ teamMembers.length }}</h2>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon active-icon">✓</div>
+      <div>
+        <span>Active Members</span>
+        <h2>{{ activeCount }}</h2>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon inactive-icon">–</div>
+      <div>
+        <span>Inactive Members</span>
+        <h2>{{ inactiveCount }}</h2>
+      </div>
+    </article>
+  </section>
+
+  <!-- Members Table -->
+  <section class="content-card">
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          placeholder="Search by name, designation or email..."
+          [(ngModel)]="searchText"
+          (ngModelChange)="applyFilters()"
+        />
+      </div>
+
+      <select
+        class="status-filter"
+        [(ngModel)]="statusFilter"
+        (ngModelChange)="applyFilters()"
+        aria-label="Filter by status"
+      >
+        <option value="all">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+
+      <button type="button" class="btn btn-light" (click)="loadTeamMembers()">
+        Refresh
+      </button>
+    </div>
+
+    <div class="alert alert-success" *ngIf="successMessage">
+      <span>{{ successMessage }}</span>
+      <button type="button" (click)="successMessage = ''" aria-label="Dismiss">×</button>
+    </div>
+
+    <div class="alert alert-error" *ngIf="errorMessage && !showForm && !showDeleteDialog">
+      <span>{{ errorMessage }}</span>
+      <button type="button" (click)="errorMessage = ''" aria-label="Dismiss">×</button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+      <span class="spinner"></span>
+      <p>Loading team members...</p>
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>TEAM MEMBER</th>
+            <th>DESIGNATION</th>
+            <th>CONTACT</th>
+            <th>ORDER</th>
+            <th>STATUS</th>
+            <th class="actions-heading">ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let member of filteredMembers; trackBy: trackById">
+            <td>
+              <div class="member-info">
+                <div class="member-avatar">
+                  <img
+                    *ngIf="member.imageUrl"
+                    [src]="getImageUrl(member.imageUrl)"
+                    [alt]="member.fullName"
+                  />
+                  <span *ngIf="!member.imageUrl">
+                    {{ member.fullName.charAt(0).toUpperCase() }}
+                  </span>
+                </div>
+
+                <div class="member-name">
+                  <strong>{{ member.fullName }}</strong>
+                  <small>ID: {{ member.teamMemberId }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="designation-text">{{ member.designation }}</span>
+            </td>
+
+            <td>
+              <span class="email-text">{{ member.email || '—' }}</span>
+            </td>
+
+            <td>
+              <span class="order-badge">{{ member.displayOrder }}</span>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.status-active]="member.isActive"
+                [class.status-inactive]="!member.isActive"
+              >
+                <span class="status-dot"></span>
+                {{ member.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <button
+                  type="button"
+                  class="icon-button edit-button"
+                  title="Edit member"
+                  aria-label="Edit member"
+                  (click)="openEditForm(member)"
+                >✎</button>
+
+                <button
+                  type="button"
+                  class="icon-button toggle-button"
+                  [title]="member.isActive ? 'Deactivate' : 'Activate'"
+                  [attr.aria-label]="member.isActive ? 'Deactivate member' : 'Activate member'"
+                  (click)="toggleStatus(member)"
+                >{{ member.isActive ? '◉' : '○' }}</button>
+
+                <button
+                  type="button"
+                  class="icon-button delete-button"
+                  title="Delete member"
+                  aria-label="Delete member"
+                  (click)="requestDelete(member)"
+                >×</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="filteredMembers.length === 0">
+            <td colspan="6">
+              <div class="empty-state">
+                <div class="empty-icon">T</div>
+                <h3>No team members found</h3>
+                <p>
+                  {{
+                    searchText || statusFilter !== 'all'
+                      ? 'Try changing your search or filter.'
+                      : 'Add your first team member to get started.'
+                  }}
+                </p>
+
+                <button
+                  *ngIf="!searchText && statusFilter === 'all'"
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="openCreateForm()"
+                >
+                  Add Team Member
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="table-footer" *ngIf="!loading">
+      Showing {{ filteredMembers.length }} of {{ teamMembers.length }} team members
+    </footer>
+
+  </section>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-backdrop" *ngIf="showForm" (click)="closeForm()">
+  <section
+    class="modal-card"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="isEditMode ? 'Edit team member' : 'Add team member'"
+    (click)="$event.stopPropagation()"
+  >
+
+    <header class="modal-header">
+      <div>
+        <span class="eyebrow">{{ isEditMode ? 'UPDATE RECORD' : 'NEW RECORD' }}</span>
+        <h2>{{ isEditMode ? 'Edit Team Member' : 'Add Team Member' }}</h2>
+        <p>Enter team member information below.</p>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Close"
+        [disabled]="saving"
+        (click)="closeForm()"
+      >×</button>
+    </header>
+
+    <form #memberForm="ngForm" (ngSubmit)="saveMember()">
+      <div class="modal-body">
+
+        <div class="form-group">
+          <label for="fullName">Full Name <span class="required">*</span></label>
+          <input
+            id="fullName"
+            type="text"
+            name="fullName"
+            [(ngModel)]="form.fullName"
+            placeholder="Enter full name"
+            required
+            maxlength="150"
+            #fullNameInput="ngModel"
+          />
+          <small class="field-error" *ngIf="fullNameInput.invalid && fullNameInput.touched">
+            Full name is required.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="designation">Designation <span class="required">*</span></label>
+          <input
+            id="designation"
+            type="text"
+            name="designation"
+            [(ngModel)]="form.designation"
+            placeholder="e.g. Software Developer"
+            required
+            maxlength="150"
+            #designationInput="ngModel"
+          />
+          <small class="field-error" *ngIf="designationInput.invalid && designationInput.touched">
+            Designation is required.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="shortBio">Short Bio</label>
+          <textarea
+            id="shortBio"
+            name="shortBio"
+            [(ngModel)]="form.shortBio"
+            placeholder="Enter a short biography..."
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="form.email"
+            placeholder="name@example.com"
+            email
+            #emailInput="ngModel"
+          />
+          <small class="field-error" *ngIf="emailInput.invalid && emailInput.touched">
+            Enter a valid email address.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="linkedInUrl">LinkedIn URL</label>
+          <input
+            id="linkedInUrl"
+            type="url"
+            name="linkedInUrl"
+            [(ngModel)]="form.linkedInUrl"
+            placeholder="https://linkedin.com/in/username"
+            #linkedInInput="ngModel"
+          />
+          <small class="field-error" *ngIf="linkedInInput.invalid && linkedInInput.touched">
+            Enter a valid LinkedIn URL.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="gitHubUrl">GitHub URL</label>
+          <input
+            id="gitHubUrl"
+            type="url"
+            name="gitHubUrl"
+            [(ngModel)]="form.gitHubUrl"
+            placeholder="https://github.com/username"
+            #gitHubInput="ngModel"
+          />
+          <small class="field-error" *ngIf="gitHubInput.invalid && gitHubInput.touched">
+            Enter a valid GitHub URL.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="displayOrder">Display Order <span class="required">*</span></label>
+          <input
+            id="displayOrder"
+            type="number"
+            name="displayOrder"
+            [(ngModel)]="form.displayOrder"
+            min="0"
+            step="1"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="imageFile">Profile Image</label>
+
+          <div class="upload-area">
+            <div class="upload-preview">
+              <img *ngIf="imagePreview" [src]="imagePreview" alt="Profile preview" />
+              <span *ngIf="!imagePreview">PHOTO</span>
+            </div>
+
+            <div class="upload-content">
+              <label class="upload-button" for="imageFile">Choose Image</label>
+              <input
+                id="imageFile"
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp"
+                (change)="onImageSelected($event)"
+              />
+              <small>JPG, JPEG, PNG or WEBP · Max 2 MB</small>
+              <small *ngIf="selectedImage">Selected: {{ selectedImage.name }}</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group status-form-group" *ngIf="isEditMode">
+          <label class="switch-label">
+            <span>
+              <strong>Active Status</strong>
+              <small>Enable or disable this team member.</small>
+            </span>
+
+            <input
+              type="checkbox"
+              name="isActive"
+              [(ngModel)]="form.isActive"
+            />
+
+            <span class="switch"></span>
+          </label>
+        </div>
+
+        <div class="alert alert-error" *ngIf="errorMessage">
+          <span>{{ errorMessage }}</span>
+          <button type="button" (click)="errorMessage = ''" aria-label="Dismiss">×</button>
+        </div>
+
+      </div>
+
+      <footer class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-light"
+          [disabled]="saving"
+          (click)="closeForm()"
+        >Cancel</button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="saving || memberForm.invalid"
+        >
+          <span *ngIf="saving" class="button-spinner"></span>
+          {{
+            saving
+              ? 'Saving...'
+              : isEditMode
+                ? 'Save Changes'
+                : 'Create Team Member'
+          }}
+        </button>
+      </footer>
+    </form>
+  </section>
+</div>
+
+<!-- Delete Confirmation -->
+<div class="modal-backdrop" *ngIf="showDeleteDialog" (click)="cancelDelete()">
+  <section
+    class="confirm-card"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="deleteTitle"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="confirm-icon">!</div>
+
+    <h2 id="deleteTitle">Delete Team Member?</h2>
+
+    <p>
+      Are you sure you want to delete
+      <strong>{{ selectedMember?.fullName }}</strong>?
+      This action will soft-delete the team member.
+    </p>
+
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-light"
+        [disabled]="deleting"
+        (click)="cancelDelete()"
+      >Cancel</button>
+
+      <button
+        type="button"
+        class="btn btn-danger"
+        [disabled]="deleting"
+        (click)="confirmDelete()"
+      >
+        {{ deleting ? 'Deleting...' : 'Confirm Delete' }}
+      </button>
+    </div>
+  </section>
+</div>

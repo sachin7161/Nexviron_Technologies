@@ -1,0 +1,397 @@
+<div class="testimonials-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Testimonials</h1>
+      <p>Manage customer reviews and testimonials</p>
+    </div>
+
+    <button class="btn-primary" (click)="openAddModal()">
+      <span>＋</span> Add Testimonial
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon total">☷</div>
+      <div>
+        <span>Total Testimonials</span>
+        <h2>{{ totalCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon approved">✓</div>
+      <div>
+        <span>Approved</span>
+        <h2>{{ approvedCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pending">◷</div>
+      <div>
+        <span>Pending Approval</span>
+        <h2>{{ pendingCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active">●</div>
+      <div>
+        <span>Active</span>
+        <h2>{{ activeCount }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Filters -->
+  <div class="toolbar">
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Search customer, company or review..."
+        [(ngModel)]="searchText"
+        (input)="applyFilters()">
+    </div>
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="applyFilters()">
+
+      <option value="all">All Testimonials</option>
+      <option value="approved">Approved</option>
+      <option value="pending">Pending Approval</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+
+    </select>
+
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="loader"></div>
+    <p>Loading testimonials...</p>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container" *ngIf="!loading">
+
+    <table *ngIf="filteredTestimonials.length > 0">
+
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Review</th>
+          <th>Rating</th>
+          <th>Approval</th>
+          <th>Status</th>
+          <th>Order</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="let item of filteredTestimonials; trackBy: trackById">
+
+          <td>
+            <div class="customer-info">
+
+              <img
+                *ngIf="item.imageUrl"
+                [src]="getImageUrl(item.imageUrl)"
+                alt="Customer"
+                class="customer-image">
+
+              <div
+                *ngIf="!item.imageUrl"
+                class="customer-placeholder">
+                {{ item.customerName.charAt(0).toUpperCase() }}
+              </div>
+
+              <div class="customer-details">
+                <strong>{{ item.customerName }}</strong>
+                <small>{{ item.designation || 'Customer' }}</small>
+                <small *ngIf="item.companyName">
+                  {{ item.companyName }}
+                </small>
+              </div>
+
+            </div>
+          </td>
+
+          <td>
+            <div class="review-text" [title]="item.review">
+              {{ item.review }}
+            </div>
+          </td>
+
+          <td>
+            <div class="rating">
+              <span *ngFor="let star of [1,2,3,4,5]"
+                    [class.filled]="star <= item.rating">★</span>
+              <small>{{ item.rating }}/5</small>
+            </div>
+          </td>
+
+          <td>
+            <span
+              class="status-badge"
+              [class.approved]="item.isApproved"
+              [class.pending]="!item.isApproved">
+
+              {{ item.isApproved ? 'Approved' : 'Pending' }}
+
+            </span>
+          </td>
+
+          <td>
+            <span
+              class="status-badge"
+              [class.active]="item.isActive"
+              [class.inactive]="!item.isActive">
+
+              {{ item.isActive ? 'Active' : 'Inactive' }}
+
+            </span>
+          </td>
+
+          <td>{{ item.displayOrder }}</td>
+
+          <td>
+            <div class="action-buttons">
+
+              <button
+                class="action-btn approve-btn"
+                [title]="item.isApproved ? 'Unapprove' : 'Approve'"
+                (click)="approveTestimonial(item)">
+
+                {{ item.isApproved ? '↶' : '✓' }}
+
+              </button>
+
+              <button
+                class="action-btn"
+                title="Edit"
+                (click)="openEditModal(item)">
+                ✎
+              </button>
+
+              <button
+                class="action-btn"
+                title="Toggle Active Status"
+                (click)="toggleActive(item)">
+                {{ item.isActive ? '◉' : '○' }}
+              </button>
+
+              <button
+                class="action-btn delete-btn"
+                title="Delete"
+                (click)="deleteTestimonial(item)">
+                🗑
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <div class="empty-state" *ngIf="filteredTestimonials.length === 0">
+      <div class="empty-icon">☷</div>
+      <h3>No Testimonials Found</h3>
+      <p>There are no testimonials matching your search.</p>
+      <button class="btn-primary" (click)="openAddModal()">
+        Add Testimonial
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" *ngIf="showModal">
+
+  <div class="testimonial-modal">
+
+    <div class="modal-header">
+      <div>
+        <h2>
+          {{ isEditMode ? 'Edit Testimonial' : 'Add Testimonial' }}
+        </h2>
+        <p>Enter customer review details</p>
+      </div>
+
+      <button class="close-btn" (click)="closeModal()">×</button>
+    </div>
+
+    <form (ngSubmit)="saveTestimonial()" #testimonialForm="ngForm">
+
+      <div class="modal-body">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Customer Name <span>*</span></label>
+            <input
+              type="text"
+              name="customerName"
+              [(ngModel)]="form.customerName"
+              placeholder="Enter customer name"
+              required
+              maxlength="150">
+          </div>
+
+          <div class="form-group">
+            <label>Designation</label>
+            <input
+              type="text"
+              name="designation"
+              [(ngModel)]="form.designation"
+              placeholder="e.g. Business Owner"
+              maxlength="150">
+          </div>
+
+          <div class="form-group">
+            <label>Company Name</label>
+            <input
+              type="text"
+              name="companyName"
+              [(ngModel)]="form.companyName"
+              placeholder="Enter company name"
+              maxlength="150">
+          </div>
+
+          <div class="form-group">
+            <label>Display Order</label>
+            <input
+              type="number"
+              name="displayOrder"
+              [(ngModel)]="form.displayOrder"
+              min="0">
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label>Customer Review <span>*</span></label>
+          <textarea
+            name="review"
+            [(ngModel)]="form.review"
+            rows="5"
+            placeholder="Enter customer review..."
+            required
+            maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Rating <span>*</span></label>
+
+          <div class="rating-input">
+            <button
+              type="button"
+              *ngFor="let star of [1,2,3,4,5]"
+              [class.selected]="star <= form.rating"
+              (click)="setRating(star)">
+              ★
+            </button>
+
+            <span>{{ form.rating }} / 5</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Customer Image</label>
+
+          <div class="image-upload-area">
+
+            <div class="image-preview" *ngIf="imagePreview">
+              <img [src]="imagePreview" alt="Customer preview">
+
+              <button
+                type="button"
+                class="remove-image"
+                (click)="removeImage()">
+                ×
+              </button>
+            </div>
+
+            <label class="upload-box" *ngIf="!imagePreview">
+              <span class="upload-icon">⇧</span>
+              <strong>Upload Customer Image</strong>
+              <small>JPG, PNG, WEBP · Maximum 2 MB</small>
+
+              <input
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp"
+                (change)="onImageSelected($event)">
+            </label>
+
+          </div>
+        </div>
+
+        <div class="form-grid" *ngIf="isEditMode">
+
+          <div class="form-group">
+            <label>Approval Status</label>
+            <select name="isApproved" [(ngModel)]="form.isApproved">
+              <option [ngValue]="true">Approved</option>
+              <option [ngValue]="false">Pending</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Active Status</label>
+            <select name="isActive" [(ngModel)]="form.isActive">
+              <option [ngValue]="true">Active</option>
+              <option [ngValue]="false">Inactive</option>
+            </select>
+          </div>
+
+        </div>
+
+        <p class="approval-note" *ngIf="!isEditMode">
+          New testimonials are saved as Pending. Admin approval is required
+          before they appear publicly.
+        </p>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="closeModal()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="saving || testimonialForm.invalid">
+
+          {{ saving ? 'Saving...' : (isEditMode ? 'Update Testimonial' : 'Save Testimonial') }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

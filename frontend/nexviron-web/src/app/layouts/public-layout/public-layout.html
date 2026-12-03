@@ -1,0 +1,71 @@
+
+<header class="site-header">
+  <div class="container navbar">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <span class="brand-mark">N</span>
+      <span>NEXVIRON<span class="brand-light"> TECHNOLOGIES</span></span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="menuOpen = !menuOpen"
+      aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         (click)="closeMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="active"
+         (click)="closeMenu()">About</a>
+      <a routerLink="/services" routerLinkActive="active"
+         (click)="closeMenu()">Services</a>
+      <a routerLink="/projects" routerLinkActive="active"
+         (click)="closeMenu()">Projects</a>
+      <a routerLink="/technologies" routerLinkActive="active"
+         (click)="closeMenu()">Technologies</a>
+      <a routerLink="/careers" routerLinkActive="active"
+         (click)="closeMenu()">Careers</a>
+      <a routerLink="/contact" class="nav-cta"
+         (click)="closeMenu()">Let's Talk <span>↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand footer-logo" routerLink="/">
+        <span class="brand-mark">N</span>
+        <span>NEXVIRON<span class="brand-light"> TECHNOLOGIES</span></span>
+      </a>
+      <p>Building reliable digital experiences through
+        innovative software and modern technology.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <a routerLink="/about">About Us</a>
+      <a routerLink="/services">Our Services</a>
+      <a routerLink="/projects">Our Projects</a>
+      <a routerLink="/careers">Careers</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Get in touch</h3>
+      <a href="mailto:info@nexviron.com">info@nexviron.com</a>
+      <a routerLink="/contact">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Nexviron Technologies. All rights reserved.</span>
+    <a routerLink="/admin/login">Admin Login</a>
+  </div>
+</footer>

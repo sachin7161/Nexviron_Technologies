@@ -1,0 +1,206 @@
+
+<div class="dashboard-page">
+
+  <section class="page-title-row">
+    <div>
+      <h1>Welcome back, Administrator</h1>
+      <p>Here's what's happening with your website today.</p>
+    </div>
+
+    <div class="date-chip">
+      <span>▦</span>
+      {{ today | date:'dd MMM yyyy' }}
+    </div>
+  </section>
+
+  <div class="data-notice" *ngIf="!dataConnected">
+    <span class="notice-icon">i</span>
+    <div>
+      <strong>Ready to connect your website data</strong>
+      <p>Statistics and charts will display real values after connecting the Nexviron .NET APIs.</p>
+    </div>
+  </div>
+
+  <section class="summary-grid">
+    <article class="summary-card">
+      <div class="summary-card-top">
+        <span class="summary-icon icon-blue">◇</span>
+        <span class="summary-caption">Total Services</span>
+      </div>
+      <div class="summary-value">{{ dataConnected ? stats.services : '—' }}</div>
+      <div class="summary-footer">Services on your website</div>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-card-top">
+        <span class="summary-icon icon-purple">▣</span>
+        <span class="summary-caption">Total Projects</span>
+      </div>
+      <div class="summary-value">{{ dataConnected ? stats.projects : '—' }}</div>
+      <div class="summary-footer">Portfolio projects</div>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-card-top">
+        <span class="summary-icon icon-orange">✉</span>
+        <span class="summary-caption">New Enquiries</span>
+      </div>
+      <div class="summary-value">{{ dataConnected ? stats.enquiries : '—' }}</div>
+      <div class="summary-footer">Customer messages</div>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-card-top">
+        <span class="summary-icon icon-green">♙</span>
+        <span class="summary-caption">Job Applications</span>
+      </div>
+      <div class="summary-value">{{ dataConnected ? stats.applications : '—' }}</div>
+      <div class="summary-footer">Applications received</div>
+    </article>
+  </section>
+
+  <section class="analytics-grid">
+    <article class="content-card">
+      <div class="card-heading">
+        <div>
+          <h2>Enquiries Overview</h2>
+          <p>Customer enquiry activity over time</p>
+        </div>
+        <span class="period-chip">Last 6 months <span>⌄</span></span>
+      </div>
+
+      <div class="chart-area">
+        <div class="chart-y-labels" aria-hidden="true">
+          <span>—</span><span>—</span><span>—</span><span>—</span><span>0</span>
+        </div>
+
+        <div class="chart-main">
+          <div class="chart-grid-lines">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <svg class="line-chart" viewBox="0 0 520 180"
+               preserveAspectRatio="none" role="img"
+               aria-label="Enquiry trend preview">
+            <path class="line-chart-fill"
+              d="M0 140 L65 112 L125 125 L190 70 L250 95 L315 40 L380 100 L445 70 L520 22 L520 180 L0 180 Z">
+            </path>
+            <path class="line-chart-path"
+              d="M0 140 L65 112 L125 125 L190 70 L250 95 L315 40 L380 100 L445 70 L520 22">
+            </path>
+          </svg>
+
+          <div class="chart-placeholder-message" *ngIf="!dataConnected">
+            <strong>Analytics not connected</strong>
+            <span>Connect the Enquiries API to show the real trend.</span>
+          </div>
+
+          <div class="chart-months">
+            <span>Jan</span><span>Feb</span><span>Mar</span>
+            <span>Apr</span><span>May</span><span>Jun</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="content-card">
+      <div class="card-heading">
+        <div>
+          <h2>Enquiries by Status</h2>
+          <p>Current enquiry distribution</p>
+        </div>
+        <span class="more-button">•••</span>
+      </div>
+
+      <div class="status-chart-area">
+        <div class="donut-chart" [class.donut-empty]="!dataConnected">
+          <div class="donut-center">
+            <strong>{{ dataConnected ? stats.enquiries : '—' }}</strong>
+            <span>Total</span>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div><span class="legend-dot dot-blue"></span><span>New</span><strong>—</strong></div>
+          <div><span class="legend-dot dot-purple"></span><span>In Progress</span><strong>—</strong></div>
+          <div><span class="legend-dot dot-orange"></span><span>Replied</span><strong>—</strong></div>
+          <div><span class="legend-dot dot-green"></span><span>Closed</span><strong>—</strong></div>
+        </div>
+      </div>
+
+      <div class="status-footnote">Status breakdown will appear after API integration.</div>
+    </article>
+  </section>
+
+  <section class="activities-grid">
+    <article class="content-card recent-card">
+      <div class="card-heading">
+        <div>
+          <h2>Recent Enquiries</h2>
+          <p>Latest messages from your website</p>
+        </div>
+        <a routerLink="/admin/enquiries" class="view-all">View All <span>→</span></a>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>CONTACT</th><th>SUBJECT</th><th>DATE</th><th>STATUS</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="4">
+                <div class="empty-table">
+                  <span class="empty-table-icon">✉</span>
+                  <strong>No enquiry data yet</strong>
+                  <p>Connect your API to see recent customer messages here.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="content-card quick-card">
+      <div class="card-heading">
+        <div>
+          <h2>Quick Actions</h2>
+          <p>Common website tasks</p>
+        </div>
+      </div>
+
+      <div class="quick-action-list">
+        <a routerLink="/admin/services" class="quick-action">
+          <span class="quick-action-icon icon-blue">＋</span>
+          <span class="quick-action-copy"><strong>Manage Services</strong><small>Update your offerings</small></span>
+          <span class="quick-action-arrow">→</span>
+        </a>
+
+        <a routerLink="/admin/projects" class="quick-action">
+          <span class="quick-action-icon icon-purple">▣</span>
+          <span class="quick-action-copy"><strong>Manage Projects</strong><small>Update your portfolio</small></span>
+          <span class="quick-action-arrow">→</span>
+        </a>
+
+        <a routerLink="/admin/enquiries" class="quick-action">
+          <span class="quick-action-icon icon-orange">✉</span>
+          <span class="quick-action-copy"><strong>Review Enquiries</strong><small>Respond to customers</small></span>
+          <span class="quick-action-arrow">→</span>
+        </a>
+
+        <a routerLink="/admin/settings" class="quick-action">
+          <span class="quick-action-icon icon-green">⚙</span>
+          <span class="quick-action-copy"><strong>Website Settings</strong><small>Update company details</small></span>
+          <span class="quick-action-arrow">→</span>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <footer class="page-footer">
+    <span>© {{ today | date:'yyyy' }} Nexviron Technologies</span>
+    <span>Admin Portal</span>
+  </footer>
+
+</div>

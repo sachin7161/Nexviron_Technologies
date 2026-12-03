@@ -1,0 +1,92 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">OUR PORTFOLIO</span>
+    <h1>Our <span>Projects</span></h1>
+    <p>
+      Discover how we transform ideas into practical digital
+      solutions through technology and innovation.
+    </p>
+  </div>
+</section>
+
+<section class="projects-section">
+  <div class="container">
+
+    <div class="project-toolbar">
+      <div>
+        <span class="eyebrow">OUR WORK</span>
+        <h2>Featured <span>Projects</span></h2>
+      </div>
+
+      <input
+        type="search"
+        placeholder="Search projects..."
+        [(ngModel)]="searchText"
+        (input)="searchProjects()">
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading projects...</p>
+    </div>
+
+    <div class="error-message" *ngIf="!loading && errorMessage">
+      {{ errorMessage }}
+      <button (click)="loadProjects()">Try Again</button>
+    </div>
+
+    <div class="projects-grid" *ngIf="!loading && !errorMessage">
+
+      <article class="project-card"
+        *ngFor="let project of filteredProjects; trackBy: trackById">
+
+        <div class="project-image">
+
+          <img
+            *ngIf="project.imageUrl"
+            [src]="getImageUrl(project.imageUrl)"
+            [alt]="project.title || project.name">
+
+          <div class="image-placeholder" *ngIf="!project.imageUrl">
+            <span>N</span>
+          </div>
+
+          <span class="project-label">OUR WORK</span>
+        </div>
+
+        <div class="project-content">
+
+          <h3>{{ project.title || project.name }}</h3>
+
+          <p>
+            {{ project.shortDescription || project.description }}
+          </p>
+
+          <a
+            *ngIf="project.slug"
+            [routerLink]="['/projects', project.slug]"
+            class="project-link">
+            View Project <span>→</span>
+          </a>
+
+        </div>
+
+      </article>
+
+      <div class="empty-state" *ngIf="filteredProjects.length === 0">
+        <h3>No Projects Found</h3>
+        <p>Try searching with a different keyword.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="projects-cta">
+  <div class="container">
+    <h2>Let's Create Something Great Together.</h2>
+    <p>Have a project idea? We would love to hear about it.</p>
+    <a routerLink="/contact" class="primary-btn">Start a Project ↗</a>
+  </div>
+</section>
