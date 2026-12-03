@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nexviron.API/Nexviron.API.csproj" Id="f7239e49-65ba-4b71-aaed-4e1b4566ece0" />
+    <Project Path="src/Nexviron.Application/Nexviron.Application.csproj" Id="486d62a9-8f3e-4fa1-ad6b-9d2b2289072d" />
+    <Project Path="src/Nexviron.Domain/Nexviron.Domain.csproj" Id="7f9d483b-a26c-4f67-9131-a9e07fde1a59" />
+    <Project Path="src/Nexviron.Infrastructure/Nexviron.Infrastructure.csproj" Id="da7142d9-30d4-49b5-a8dd-37adaf217a9e" />
+  </Folder>
+</Solution>

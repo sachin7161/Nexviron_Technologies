@@ -1,0 +1,22 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Secrets
+.env
+.env.*
+!.env.example
+appsettings.Production.json
+
+# Private uploads
+uploads/
+resumes/

@@ -1,0 +1,178 @@
+2026-10-28 20:03:15.026 +05:30 [INF] Executing database script: BusinessProfile.sql
+2026-10-28 20:03:15.277 +05:30 [INF] Database script executed successfully: BusinessProfile.sql
+2026-10-28 20:03:15.280 +05:30 [INF] Executing database script: Enquiries.sql
+2026-10-28 20:03:15.318 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-10-28 20:03:15.322 +05:30 [INF] Executing database script: JobApplications.sql
+2026-10-28 20:03:15.348 +05:30 [INF] Database script executed successfully: JobApplications.sql
+2026-10-28 20:03:15.353 +05:30 [INF] Executing database script: JobPositions.sql
+2026-10-28 20:03:15.358 +05:30 [INF] Database script executed successfully: JobPositions.sql
+2026-10-28 20:03:15.361 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 20:03:15.410 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 20:03:15.421 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 20:03:15.461 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 20:03:15.478 +05:30 [INF] Executing database script: SiteSettings.sql
+2026-10-28 20:03:15.556 +05:30 [INF] Database script executed successfully: SiteSettings.sql
+2026-10-28 20:03:15.558 +05:30 [INF] Executing database script: TeamMembers.sql
+2026-10-28 20:03:15.567 +05:30 [INF] Database script executed successfully: TeamMembers.sql
+2026-10-28 20:03:15.571 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 20:03:15.652 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 20:03:15.662 +05:30 [INF] Executing database script: Testimonials.sql
+2026-10-28 20:03:15.673 +05:30 [INF] Database script executed successfully: Testimonials.sql
+2026-10-28 20:03:17.372 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 20:03:18.410 +05:30 [INF] Now listening on: https://localhost:7082
+2026-10-28 20:03:18.426 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 20:03:18.657 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 20:03:18.773 +05:30 [INF] Hosting environment: Development
+2026-10-28 20:03:18.791 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-10-28 20:03:23.580 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-10-28 20:03:24.619 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 1059.1444ms
+2026-10-28 20:03:24.710 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-28 20:03:24.732 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-10-28 20:03:24.713 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-10-28 20:03:24.713 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-10-28 20:03:24.711 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-10-28 20:03:24.922 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 189.9234ms
+2026-10-28 20:03:25.026 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 316.075ms
+2026-10-28 20:03:24.711 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-10-28 20:03:24.805 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-10-28 20:03:25.078 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 362.5306ms
+2026-10-28 20:03:25.089 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 376.5253ms
+2026-10-28 20:03:25.133 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 422.0607ms
+2026-10-28 20:03:25.229 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 518.2335ms
+2026-10-28 20:03:25.769 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 963.8353ms
+2026-10-28 20:03:25.946 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-10-28 20:03:26.040 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 94.4871ms
+2026-10-28 20:04:02.010 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 20:04:02.337 +05:30 [INF] CORS policy execution successful.
+2026-10-28 20:04:07.895 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 20:04:08.271 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 20:04:11.930 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 20:04:12.189 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 3883.566ms
+2026-10-28 20:04:12.371 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 20:04:12.436 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 10441.7893ms
+2026-10-28 20:06:06.053 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/BusinessProfile - application/json 801
+2026-10-28 20:06:06.236 +05:30 [INF] CORS policy execution successful.
+2026-10-28 20:06:07.018 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API)'
+2026-10-28 20:06:07.194 +05:30 [INF] Route matched with {action = "Create", controller = "BusinessProfile"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.BusinessProfile.DTOs.BusinessProfileCreateDto) on controller Nexviron.API.Controllers.BusinessProfileController (Nexviron.API).
+2026-10-28 20:06:08.097 +05:30 [ERR] Failed executing DbCommand (127ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [BusinessProfiles] AS [b]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-10-28 20:06:08.357 +05:30 [ERR] An exception occurred while iterating over the results of a query for context type 'Nexviron.Infrastructure.Persistence.NexvironDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'BusinessProfiles'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:cefce439-4b0c-4e61-83d3-f287dd215075
+Error Number:208,State:1,Class:16
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'BusinessProfiles'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:cefce439-4b0c-4e61-83d3-f287dd215075
+Error Number:208,State:1,Class:16
+2026-10-28 20:08:57.472 +05:30 [INF] Executing database script: BusinessProfile.sql
+2026-10-28 20:08:57.622 +05:30 [INF] Database script executed successfully: BusinessProfile.sql
+2026-10-28 20:08:57.624 +05:30 [INF] Executing database script: Enquiries.sql
+2026-10-28 20:08:57.634 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-10-28 20:08:57.638 +05:30 [INF] Executing database script: JobApplications.sql
+2026-10-28 20:08:57.647 +05:30 [INF] Database script executed successfully: JobApplications.sql
+2026-10-28 20:08:57.648 +05:30 [INF] Executing database script: JobPositions.sql
+2026-10-28 20:08:57.657 +05:30 [INF] Database script executed successfully: JobPositions.sql
+2026-10-28 20:08:57.658 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 20:08:57.666 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 20:08:57.667 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 20:08:57.675 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 20:08:57.679 +05:30 [INF] Executing database script: SiteSettings.sql
+2026-10-28 20:08:57.684 +05:30 [INF] Database script executed successfully: SiteSettings.sql
+2026-10-28 20:08:57.687 +05:30 [INF] Executing database script: TeamMembers.sql
+2026-10-28 20:08:57.694 +05:30 [INF] Database script executed successfully: TeamMembers.sql
+2026-10-28 20:08:57.698 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 20:08:57.705 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 20:08:57.707 +05:30 [INF] Executing database script: Testimonials.sql
+2026-10-28 20:08:57.715 +05:30 [INF] Database script executed successfully: Testimonials.sql
+2026-10-28 20:08:59.350 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 20:09:00.026 +05:30 [INF] Now listening on: https://localhost:7082
+2026-10-28 20:09:00.061 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 20:09:00.296 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 20:09:00.297 +05:30 [INF] Hosting environment: Development
+2026-10-28 20:09:00.299 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-10-28 20:09:03.654 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-10-28 20:09:04.686 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 1053.6354ms
+2026-10-28 20:09:04.837 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-10-28 20:09:04.786 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-28 20:09:04.786 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-10-28 20:09:04.804 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-10-28 20:09:04.850 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-10-28 20:09:05.113 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 327.2122ms
+2026-10-28 20:09:04.837 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-10-28 20:09:04.854 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-10-28 20:09:05.193 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 389.57ms
+2026-10-28 20:09:05.193 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 407.9067ms
+2026-10-28 20:09:05.253 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 448.688ms
+2026-10-28 20:09:05.325 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 474.8277ms
+2026-10-28 20:09:05.530 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 692.3523ms
+2026-10-28 20:09:05.574 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 716.7101ms
+2026-10-28 20:09:05.942 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-10-28 20:09:06.126 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 184.8337ms
+2026-10-28 20:10:06.645 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 20:10:06.922 +05:30 [INF] CORS policy execution successful.
+2026-10-28 20:10:16.025 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 20:10:16.543 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 20:10:19.506 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 20:10:19.585 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 2989.7298ms
+2026-10-28 20:10:19.603 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 20:10:19.668 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 13032.5711ms
+2026-10-28 20:12:19.658 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/BusinessProfile - application/json 803
+2026-10-28 20:12:19.746 +05:30 [INF] CORS policy execution successful.
+2026-10-28 20:12:20.328 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API)'
+2026-10-28 20:12:20.391 +05:30 [INF] Route matched with {action = "Create", controller = "BusinessProfile"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.BusinessProfile.DTOs.BusinessProfileCreateDto) on controller Nexviron.API.Controllers.BusinessProfileController (Nexviron.API).
+2026-10-28 20:12:20.521 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-10-28 20:12:20.940 +05:30 [INF] Executed action Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API) in 541.9504ms
+2026-10-28 20:12:20.955 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API)'
+2026-10-28 20:12:20.960 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/BusinessProfile - 400 null application/problem+json; charset=utf-8 1327.3042ms
+2026-10-28 20:13:11.772 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/BusinessProfile - application/json 1001
+2026-10-28 20:13:11.831 +05:30 [INF] CORS policy execution successful.
+2026-10-28 20:13:11.904 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API)'
+2026-10-28 20:13:11.915 +05:30 [INF] Route matched with {action = "Create", controller = "BusinessProfile"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.BusinessProfile.DTOs.BusinessProfileCreateDto) on controller Nexviron.API.Controllers.BusinessProfileController (Nexviron.API).
+2026-10-28 20:13:11.973 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-10-28 20:13:12.000 +05:30 [INF] Executed action Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API) in 75.0392ms
+2026-10-28 20:13:12.016 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API)'
+2026-10-28 20:13:12.023 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/BusinessProfile - 400 null application/problem+json; charset=utf-8 257.7296ms
+2026-10-28 20:14:06.547 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/BusinessProfile - application/json 999
+2026-10-28 20:14:06.586 +05:30 [INF] CORS policy execution successful.
+2026-10-28 20:14:06.656 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API)'
+2026-10-28 20:14:06.675 +05:30 [INF] Route matched with {action = "Create", controller = "BusinessProfile"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.BusinessProfile.DTOs.BusinessProfileCreateDto) on controller Nexviron.API.Controllers.BusinessProfileController (Nexviron.API).
+2026-10-28 20:14:08.764 +05:30 [INF] Executing ObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[Nexviron.Application.BusinessProfile.DTOs.BusinessProfileResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-10-28 20:14:08.832 +05:30 [INF] Executed action Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API) in 2125.9026ms
+2026-10-28 20:14:08.839 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.BusinessProfileController.Create (Nexviron.API)'
+2026-10-28 20:14:08.844 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/BusinessProfile - 201 null application/json; charset=utf-8 2308.6737ms
+2026-10-28 20:15:12.799 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/SiteSettings - application/json 491
+2026-10-28 20:15:12.825 +05:30 [INF] CORS policy execution successful.
+2026-10-28 20:15:12.855 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.SiteSettingsController.Create (Nexviron.API)'
+2026-10-28 20:15:12.951 +05:30 [INF] Route matched with {action = "Create", controller = "SiteSettings"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.SiteSettings.DTOs.SiteSettingCreateDto) on controller Nexviron.API.Controllers.SiteSettingsController (Nexviron.API).
+2026-10-28 20:15:13.358 +05:30 [INF] Executing ObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[Nexviron.Application.SiteSettings.DTOs.SiteSettingResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-10-28 20:15:13.437 +05:30 [INF] Executed action Nexviron.API.Controllers.SiteSettingsController.Create (Nexviron.API) in 453.8294ms
+2026-10-28 20:15:13.546 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.SiteSettingsController.Create (Nexviron.API)'
+2026-10-28 20:15:13.548 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/SiteSettings - 201 null application/json; charset=utf-8 781.4259ms

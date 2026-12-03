@@ -1,0 +1,78 @@
+2026-11-15 09:56:11.285 +05:30 [INF] Executing database script: BusinessProfile.sql
+2026-11-15 09:56:11.511 +05:30 [INF] Database script executed successfully: BusinessProfile.sql
+2026-11-15 09:56:11.523 +05:30 [INF] Executing database script: Enquiries.sql
+2026-11-15 09:56:11.575 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-11-15 09:56:11.594 +05:30 [INF] Executing database script: JobApplications.sql
+2026-11-15 09:56:11.738 +05:30 [INF] Database script executed successfully: JobApplications.sql
+2026-11-15 09:56:11.795 +05:30 [INF] Executing database script: JobPositions.sql
+2026-11-15 09:56:11.829 +05:30 [INF] Database script executed successfully: JobPositions.sql
+2026-11-15 09:56:11.831 +05:30 [INF] Executing database script: Projects.sql
+2026-11-15 09:56:11.910 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-11-15 09:56:11.913 +05:30 [INF] Executing database script: Services.sql
+2026-11-15 09:56:11.944 +05:30 [INF] Database script executed successfully: Services.sql
+2026-11-15 09:56:11.988 +05:30 [INF] Executing database script: SiteSettings.sql
+2026-11-15 09:56:12.049 +05:30 [INF] Database script executed successfully: SiteSettings.sql
+2026-11-15 09:56:12.052 +05:30 [INF] Executing database script: TeamMembers.sql
+2026-11-15 09:56:12.061 +05:30 [INF] Database script executed successfully: TeamMembers.sql
+2026-11-15 09:56:12.063 +05:30 [INF] Executing database script: Technologies.sql
+2026-11-15 09:56:12.133 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-11-15 09:56:12.136 +05:30 [INF] Executing database script: Testimonials.sql
+2026-11-15 09:56:12.158 +05:30 [INF] Database script executed successfully: Testimonials.sql
+2026-11-15 09:56:13.679 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-15 09:56:14.412 +05:30 [INF] Now listening on: https://localhost:7082
+2026-11-15 09:56:14.440 +05:30 [INF] Now listening on: http://localhost:5129
+2026-11-15 09:56:14.618 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-15 09:56:14.670 +05:30 [INF] Hosting environment: Development
+2026-11-15 09:56:14.671 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-11-15 09:56:20.233 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-11-15 09:56:20.975 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 784.2175ms
+2026-11-15 09:56:21.027 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-11-15 09:56:21.074 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-11-15 09:56:21.070 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-11-15 09:56:21.028 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-11-15 09:56:21.029 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-11-15 09:56:21.267 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 196.6232ms
+2026-11-15 09:56:21.113 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-11-15 09:56:21.144 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-11-15 09:56:21.317 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 243.1709ms
+2026-11-15 09:56:21.293 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 264.5993ms
+2026-11-15 09:56:21.313 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 284.5795ms
+2026-11-15 09:56:21.293 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 265.5184ms
+2026-11-15 09:56:21.361 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 259.7971ms
+2026-11-15 09:56:21.568 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 424.1423ms
+2026-11-15 09:56:21.718 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-11-15 09:56:21.965 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 246.792ms
+2026-11-15 09:57:59.195 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/api/Testimonials - null null
+2026-11-15 09:57:59.195 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/api/TeamMembers - null null
+2026-11-15 09:57:59.367 +05:30 [INF] CORS policy execution successful.
+2026-11-15 09:57:59.368 +05:30 [INF] CORS policy execution successful.
+2026-11-15 09:58:01.435 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API)'
+2026-11-15 09:58:01.435 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.TeamMembersController.GetAll (Nexviron.API)'
+2026-11-15 09:58:01.480 +05:30 [INF] Route matched with {action = "GetAll", controller = "TeamMembers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Nexviron.API.Controllers.TeamMembersController (Nexviron.API).
+2026-11-15 09:58:01.480 +05:30 [INF] Route matched with {action = "GetAll", controller = "Testimonials"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Nexviron.API.Controllers.TestimonialsController (Nexviron.API).
+2026-11-15 09:58:01.673 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Nexviron.Application.TeamMembers.DTOs.TeamMemberResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-15 09:58:01.673 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Nexviron.Application.Testimonials.DTOs.TestimonialResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-15 09:58:01.719 +05:30 [INF] Executed action Nexviron.API.Controllers.TeamMembersController.GetAll (Nexviron.API) in 227.6621ms
+2026-11-15 09:58:01.719 +05:30 [INF] Executed action Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API) in 223.8936ms
+2026-11-15 09:58:01.799 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.TeamMembersController.GetAll (Nexviron.API)'
+2026-11-15 09:58:01.799 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API)'
+2026-11-15 09:58:01.867 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/api/TeamMembers - 200 null application/json; charset=utf-8 2673.6131ms
+2026-11-15 09:58:01.867 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/api/Testimonials - 200 null application/json; charset=utf-8 2674.4621ms
+2026-11-15 09:58:05.589 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/api/Services - null null
+2026-11-15 09:58:05.607 +05:30 [INF] CORS policy execution successful.
+2026-11-15 09:58:05.623 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.ServicesController.GetAll (Nexviron.API)'
+2026-11-15 09:58:05.701 +05:30 [INF] Route matched with {action = "GetAll", controller = "Services"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Nexviron.API.Controllers.ServicesController (Nexviron.API).
+2026-11-15 09:58:05.841 +05:30 [INF] GET all services called.
+2026-11-15 09:58:06.430 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Nexviron.Application.Services.DTOs.ServiceResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-15 09:58:06.642 +05:30 [INF] Executed action Nexviron.API.Controllers.ServicesController.GetAll (Nexviron.API) in 827.284ms
+2026-11-15 09:58:06.675 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.ServicesController.GetAll (Nexviron.API)'
+2026-11-15 09:58:06.715 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/api/Services - 200 null application/json; charset=utf-8 1126.2096ms
+2026-11-15 09:58:15.392 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/api/Projects - null null
+2026-11-15 09:58:15.485 +05:30 [INF] CORS policy execution successful.
+2026-11-15 09:58:15.493 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.ProjectsController.GetAll (Nexviron.API)'
+2026-11-15 09:58:15.534 +05:30 [INF] Route matched with {action = "GetAll", controller = "Projects"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Nexviron.API.Controllers.ProjectsController (Nexviron.API).
+2026-11-15 09:58:15.601 +05:30 [INF] GET all projects called.
+2026-11-15 09:58:15.651 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Nexviron.Application.Projects.DTOs.ProjectResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-15 09:58:15.669 +05:30 [INF] Executed action Nexviron.API.Controllers.ProjectsController.GetAll (Nexviron.API) in 77.2488ms
+2026-11-15 09:58:15.676 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.ProjectsController.GetAll (Nexviron.API)'
+2026-11-15 09:58:15.681 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/api/Projects - 200 null application/json; charset=utf-8 289.7584ms

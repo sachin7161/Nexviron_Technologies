@@ -1,0 +1,1648 @@
+2026-10-28 07:20:28.823 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:20:29.212 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:20:29.299 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:20:29.389 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:20:29.392 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:20:29.630 +05:30 [ERR] Failed executing DbCommand (177ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:20:29.706 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:4522d8ca-532e-42fa-98ec-cd4cb5d918a3
+Error Number:102,State:1,Class:15
+2026-10-28 07:20:30.438 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:4522d8ca-532e-42fa-98ec-cd4cb5d918a3
+Error Number:102,State:1,Class:15
+2026-10-28 07:20:45.032 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:20:45.230 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:20:45.235 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:20:45.286 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:20:45.289 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:20:45.326 +05:30 [ERR] Failed executing DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:20:45.377 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:8cf785ed-c9a3-4eba-aff2-4202472da4b5
+Error Number:102,State:1,Class:15
+2026-10-28 07:20:45.712 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:8cf785ed-c9a3-4eba-aff2-4202472da4b5
+Error Number:102,State:1,Class:15
+2026-10-28 07:21:03.144 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:21:03.361 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:21:03.367 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:21:03.386 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:21:03.407 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:21:03.477 +05:30 [ERR] Failed executing DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:21:03.541 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:b9366b84-e505-404f-ad25-72264825d08c
+Error Number:102,State:1,Class:15
+2026-10-28 07:21:03.786 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:b9366b84-e505-404f-ad25-72264825d08c
+Error Number:102,State:1,Class:15
+2026-10-28 07:22:32.256 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:22:32.450 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:22:32.454 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:22:32.485 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:22:32.488 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:22:32.530 +05:30 [ERR] Failed executing DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:22:32.610 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:5ddd9bdc-9011-4829-a029-defb7475ae02
+Error Number:102,State:1,Class:15
+2026-10-28 07:22:32.872 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:5ddd9bdc-9011-4829-a029-defb7475ae02
+Error Number:102,State:1,Class:15
+2026-10-28 07:22:53.940 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:22:54.124 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:22:54.128 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:22:54.158 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:22:54.160 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:22:54.198 +05:30 [ERR] Failed executing DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:22:54.280 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:110c8fb1-bc43-417e-8d69-3665f09107ab
+Error Number:102,State:1,Class:15
+2026-10-28 07:22:54.529 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:110c8fb1-bc43-417e-8d69-3665f09107ab
+Error Number:102,State:1,Class:15
+2026-10-28 07:28:33.422 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:28:33.681 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:28:33.684 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:28:33.710 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:28:33.714 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:28:33.754 +05:30 [ERR] Failed executing DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:28:33.918 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:bd41ed79-923e-498e-aa57-8b64199ba0db
+Error Number:102,State:1,Class:15
+2026-10-28 07:28:34.338 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:bd41ed79-923e-498e-aa57-8b64199ba0db
+Error Number:102,State:1,Class:15
+2026-10-28 07:32:26.452 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:32:26.798 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:32:26.801 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:32:26.838 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:32:26.840 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:32:26.887 +05:30 [ERR] Failed executing DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:32:26.950 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:65c8bd21-2469-4a6b-8507-f6c06547e24f
+Error Number:102,State:1,Class:15
+2026-10-28 07:32:27.249 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:65c8bd21-2469-4a6b-8507-f6c06547e24f
+Error Number:102,State:1,Class:15
+2026-10-28 07:32:42.644 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:32:42.812 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:32:42.815 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:32:42.836 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:32:42.846 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:32:42.890 +05:30 [ERR] Failed executing DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:32:42.955 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:2e929cca-6c1d-4c5b-8141-cfac6fbc647e
+Error Number:102,State:1,Class:15
+2026-10-28 07:32:43.188 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:2e929cca-6c1d-4c5b-8141-cfac6fbc647e
+Error Number:102,State:1,Class:15
+2026-10-28 07:33:09.150 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:33:09.402 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:33:09.403 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:33:09.431 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:33:09.435 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:33:09.478 +05:30 [ERR] Failed executing DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:33:09.538 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:033ac38e-f439-4d99-a0e4-98267ccab0e8
+Error Number:102,State:1,Class:15
+2026-10-28 07:33:09.772 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:033ac38e-f439-4d99-a0e4-98267ccab0e8
+Error Number:102,State:1,Class:15
+2026-10-28 07:33:45.805 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:33:46.028 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:33:46.033 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:33:46.057 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:33:46.062 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:33:46.105 +05:30 [ERR] Failed executing DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:33:46.163 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:8e86cbfa-58fb-4a21-a0dd-83d1a3ccb865
+Error Number:102,State:1,Class:15
+2026-10-28 07:33:46.945 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:8e86cbfa-58fb-4a21-a0dd-83d1a3ccb865
+Error Number:102,State:1,Class:15
+2026-10-28 07:38:43.327 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:38:43.438 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:38:43.444 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:38:43.457 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:38:43.462 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:38:43.510 +05:30 [ERR] Failed executing DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF OBJECT_ID('Technologies', 'U') IS NULL
+BEGIN
+    CREATE TABLE Technologies
+    (
+        TechnologyId INT IDENTITY(1,1) PRIMARY KEY,
+
+        Name VARCHAR(100) NOT NULL,
+
+        Slug VARCHAR(120) NOT NULL,
+
+        Description VARCHAR(500) NULL,
+
+        IconUrl VARCHAR(500) NULL,
+
+        DisplayOrder INT NOT NULL DEFAULT 0,
+
+        IsActive BIT NOT NULL DEFAULT 1,
+
+        IsDeleted BIT NOT NULL DEFAULT 0,
+
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
+
+        CreatedBy VARCHAR(450) NULL,
+
+        UpdatedAt DATETIME NULL,
+
+        UpdatedBy VARCHAR(450) NULL,
+
+        CONSTRAINT UQ_Technologies_Slug UNIQUE (Slug)
+    );
+END;
+GO
+2026-10-28 07:38:43.556 +05:30 [ERR] Database script execution failed: Technologies.sql
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+ClientConnectionId:244fb2fe-b2eb-4be9-8316-98a07b5ad842
+Error Number:102,State:1,Class:15
+2026-10-28 07:38:43.647 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near 'GO'.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteNonQueryAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(DatabaseFacade databaseFacade, String sql, IEnumerable`1 parameters, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Services.DatabaseScriptService.ExecuteScriptsAsync() in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\DatabaseScriptService.cs:line 74
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 50
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+ClientConnectionId:244fb2fe-b2eb-4be9-8316-98a07b5ad842
+Error Number:102,State:1,Class:15
+2026-10-28 07:42:50.057 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 07:42:50.261 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 07:42:50.268 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 07:42:50.295 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 07:42:50.307 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 07:42:50.915 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 07:42:53.079 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 07:42:54.025 +05:30 [INF] Now listening on: https://localhost:7082
+2026-10-28 07:42:54.028 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 07:42:54.189 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 07:42:54.204 +05:30 [INF] Hosting environment: Development
+2026-10-28 07:42:54.209 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-10-28 07:42:57.709 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-10-28 07:42:58.580 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 900.8508ms
+2026-10-28 07:42:58.656 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-10-28 07:42:58.633 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-28 07:42:58.635 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-10-28 07:42:58.633 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-10-28 07:42:58.662 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-10-28 07:42:58.662 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-10-28 07:42:58.713 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-10-28 07:42:58.736 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 73.0746ms
+2026-10-28 07:42:58.756 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 123.7272ms
+2026-10-28 07:42:58.777 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 122.391ms
+2026-10-28 07:42:58.763 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 127.4998ms
+2026-10-28 07:42:58.763 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 130.5571ms
+2026-10-28 07:42:58.763 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 101.4242ms
+2026-10-28 07:42:59.401 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 680.0871ms
+2026-10-28 07:42:59.584 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-10-28 07:42:59.785 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 203.5185ms
+2026-10-28 07:43:37.696 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 07:43:37.771 +05:30 [INF] CORS policy execution successful.
+2026-10-28 07:43:41.431 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 07:43:41.563 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 07:43:43.158 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 07:43:43.192 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 1607.5814ms
+2026-10-28 07:43:43.200 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 07:43:43.224 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 5529.1695ms
+2026-10-28 07:43:48.309 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 07:43:48.325 +05:30 [INF] CORS policy execution successful.
+2026-10-28 07:43:48.328 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 07:43:48.334 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 07:43:48.684 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 07:43:48.691 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 349.1614ms
+2026-10-28 07:43:48.696 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 07:43:48.698 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 389.4478ms
+2026-10-28 07:44:56.556 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Technologies - multipart/form-data; boundary=----WebKitFormBoundaryAjFuLbPAZ0BL1kds 1431054
+2026-10-28 07:44:56.710 +05:30 [INF] CORS policy execution successful.
+2026-10-28 07:44:57.585 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.TechnologiesController.Create (Nexviron.API)'
+2026-10-28 07:44:57.870 +05:30 [INF] Route matched with {action = "Create", controller = "Technologies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.Technologies.DTOs.TechnologyCreateDto) on controller Nexviron.API.Controllers.TechnologiesController (Nexviron.API).
+2026-10-28 07:44:58.461 +05:30 [INF] Creating technology: this is technology demo track
+2026-10-28 07:44:59.764 +05:30 [INF] Technology created. TechnologyId: 1
+2026-10-28 07:44:59.812 +05:30 [INF] Executing CreatedAtActionResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[Nexviron.Application.Technologies.DTOs.TechnologyResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-10-28 07:45:00.415 +05:30 [INF] Executed action Nexviron.API.Controllers.TechnologiesController.Create (Nexviron.API) in 2486.9662ms
+2026-10-28 07:45:00.453 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.TechnologiesController.Create (Nexviron.API)'
+2026-10-28 07:45:00.482 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Technologies - 201 null application/json; charset=utf-8 3942.4881ms
+2026-10-28 08:02:25.507 +05:30 [INF] Executing database script: Enquiries.sql
+2026-10-28 08:02:26.904 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-10-28 08:02:26.908 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 08:02:26.994 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 08:02:26.997 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 08:02:27.026 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 08:02:27.028 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 08:02:27.072 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 08:02:28.841 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 08:02:29.596 +05:30 [INF] Now listening on: https://localhost:7082
+2026-10-28 08:02:29.637 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 08:02:29.884 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 08:02:29.890 +05:30 [INF] Hosting environment: Development
+2026-10-28 08:02:29.903 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-10-28 08:02:51.948 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-10-28 08:02:52.857 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 951.9429ms
+2026-10-28 08:02:52.925 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-10-28 08:02:52.925 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-10-28 08:02:52.925 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-28 08:02:52.925 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-10-28 08:02:52.986 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-10-28 08:02:53.002 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-10-28 08:02:53.044 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-10-28 08:02:53.131 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 203.3391ms
+2026-10-28 08:02:53.133 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 207.443ms
+2026-10-28 08:02:53.150 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 225.5646ms
+2026-10-28 08:02:53.573 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 630.2909ms
+2026-10-28 08:02:53.133 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 208.3637ms
+2026-10-28 08:02:53.690 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 688.4101ms
+2026-10-28 08:02:54.181 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 1137.0409ms
+2026-10-28 08:02:54.322 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-10-28 08:02:54.875 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 553.728ms
+2026-10-28 08:03:28.712 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 08:03:29.130 +05:30 [INF] CORS policy execution successful.
+2026-10-28 08:03:35.432 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 08:03:36.009 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 08:03:43.463 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 08:03:43.704 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 7651.1711ms
+2026-10-28 08:03:43.742 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 08:03:44.035 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 15338.7791ms
+2026-10-28 08:05:03.866 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Enquiries - application/json 143
+2026-10-28 08:05:04.021 +05:30 [INF] CORS policy execution successful.
+2026-10-28 08:05:04.677 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.EnquiriesController.Create (Nexviron.API)'
+2026-10-28 08:05:04.988 +05:30 [INF] Route matched with {action = "Create", controller = "Enquiries"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.Enquiries.DTOs.EnquiryCreateDto) on controller Nexviron.API.Controllers.EnquiriesController (Nexviron.API).
+2026-10-28 08:05:05.181 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-10-28 08:05:05.416 +05:30 [INF] Executed action Nexviron.API.Controllers.EnquiriesController.Create (Nexviron.API) in 402.0066ms
+2026-10-28 08:05:05.427 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.EnquiriesController.Create (Nexviron.API)'
+2026-10-28 08:05:05.436 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Enquiries - 400 null application/problem+json; charset=utf-8 1615.9692ms
+2026-10-28 08:05:32.393 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Enquiries - application/json 176
+2026-10-28 08:05:32.425 +05:30 [INF] CORS policy execution successful.
+2026-10-28 08:05:32.499 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.EnquiriesController.Create (Nexviron.API)'
+2026-10-28 08:05:32.518 +05:30 [INF] Route matched with {action = "Create", controller = "Enquiries"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.Enquiries.DTOs.EnquiryCreateDto) on controller Nexviron.API.Controllers.EnquiriesController (Nexviron.API).
+2026-10-28 08:05:34.665 +05:30 [INF] Enquiry created. EnquiryId: 1
+2026-10-28 08:05:34.688 +05:30 [INF] Public enquiry submitted. EnquiryId: 1
+2026-10-28 08:05:34.748 +05:30 [INF] Executing ObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[Nexviron.Application.Enquiries.DTOs.EnquiryResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-10-28 08:05:34.848 +05:30 [INF] Executed action Nexviron.API.Controllers.EnquiriesController.Create (Nexviron.API) in 2323.5763ms
+2026-10-28 08:05:34.855 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.EnquiriesController.Create (Nexviron.API)'
+2026-10-28 08:05:34.871 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Enquiries - 201 null application/json; charset=utf-8 2475.6842ms
+2026-10-28 08:33:02.022 +05:30 [INF] Executing database script: Enquiries.sql
+2026-10-28 08:33:02.280 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-10-28 08:33:02.291 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 08:33:02.378 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 08:33:02.433 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 08:33:02.487 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 08:33:02.506 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 08:33:02.604 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 08:33:02.673 +05:30 [INF] Executing database script: Testimonials.sql
+2026-10-28 08:33:03.055 +05:30 [INF] Database script executed successfully: Testimonials.sql
+2026-10-28 08:33:05.002 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 08:33:05.786 +05:30 [INF] Now listening on: https://localhost:7082
+2026-10-28 08:33:05.793 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 08:33:06.150 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 08:33:06.185 +05:30 [INF] Hosting environment: Development
+2026-10-28 08:33:06.191 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-10-28 08:33:09.534 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-10-28 08:33:10.408 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 941.1379ms
+2026-10-28 08:33:10.596 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-10-28 08:33:10.527 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-10-28 08:33:10.534 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-10-28 08:33:10.596 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-10-28 08:33:10.643 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-10-28 08:33:10.643 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-28 08:33:10.643 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-10-28 08:33:10.781 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 254.6038ms
+2026-10-28 08:33:10.809 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 213.802ms
+2026-10-28 08:33:11.068 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 419.356ms
+2026-10-28 08:33:10.781 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 249.2675ms
+2026-10-28 08:33:10.800 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 205.4382ms
+2026-10-28 08:33:10.855 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 211.8374ms
+2026-10-28 08:33:11.401 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 757.4523ms
+2026-10-28 08:33:11.565 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-10-28 08:33:12.723 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 1157.4009ms
+2026-10-28 08:33:46.961 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 08:33:47.551 +05:30 [INF] CORS policy execution successful.
+2026-10-28 08:33:52.945 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 08:33:53.513 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 08:33:58.993 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 08:33:59.079 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 5450.8031ms
+2026-10-28 08:33:59.100 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 08:33:59.172 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 12237.3864ms
+2026-10-28 08:35:13.559 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Testimonials - multipart/form-data; boundary=----WebKitFormBoundaryTEy5Jz1pPZChKvOK 1431349
+2026-10-28 08:35:13.749 +05:30 [INF] CORS policy execution successful.
+2026-10-28 08:35:14.607 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.TestimonialsController.Create (Nexviron.API)'
+2026-10-28 08:35:14.770 +05:30 [INF] Route matched with {action = "Create", controller = "Testimonials"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.Testimonials.DTOs.TestimonialCreateDto) on controller Nexviron.API.Controllers.TestimonialsController (Nexviron.API).
+2026-10-28 08:35:16.602 +05:30 [INF] Testimonial created. TestimonialId: 1
+2026-10-28 08:35:16.612 +05:30 [INF] Testimonial created. TestimonialId: 1
+2026-10-28 08:35:16.645 +05:30 [INF] Executing CreatedAtActionResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[Nexviron.Application.Testimonials.DTOs.TestimonialResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-10-28 08:35:17.178 +05:30 [INF] Executed action Nexviron.API.Controllers.TestimonialsController.Create (Nexviron.API) in 2391.7856ms
+2026-10-28 08:35:17.252 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.TestimonialsController.Create (Nexviron.API)'
+2026-10-28 08:35:17.294 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Testimonials - 201 null application/json; charset=utf-8 3763.0633ms
+2026-10-28 08:35:34.120 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/api/Testimonials - null null
+2026-10-28 08:35:34.290 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API)'
+2026-10-28 08:35:34.330 +05:30 [INF] Route matched with {action = "GetAll", controller = "Testimonials"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Nexviron.API.Controllers.TestimonialsController (Nexviron.API).
+2026-10-28 08:35:34.900 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Nexviron.Application.Testimonials.DTOs.TestimonialResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-10-28 08:35:34.920 +05:30 [INF] Executed action Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API) in 583.9286ms
+2026-10-28 08:35:34.946 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API)'
+2026-10-28 08:35:34.948 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/api/Testimonials - 200 null application/json; charset=utf-8 834.1331ms
+2026-10-28 08:35:52.058 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/api/Testimonials - null null
+2026-10-28 08:35:52.116 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API)'
+2026-10-28 08:35:52.141 +05:30 [INF] Route matched with {action = "GetAll", controller = "Testimonials"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Nexviron.API.Controllers.TestimonialsController (Nexviron.API).
+2026-10-28 08:35:52.206 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Nexviron.Application.Testimonials.DTOs.TestimonialResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-10-28 08:35:52.215 +05:30 [INF] Executed action Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API) in 61.0825ms
+2026-10-28 08:35:52.217 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.TestimonialsController.GetAll (Nexviron.API)'
+2026-10-28 08:35:52.224 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/api/Testimonials - 200 null application/json; charset=utf-8 167.1564ms
+2026-10-28 11:22:32.362 +05:30 [INF] Executing database script: Enquiries.sql
+2026-10-28 11:22:32.582 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-10-28 11:22:32.584 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 11:22:32.624 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 11:22:32.625 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 11:22:32.653 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 11:22:32.655 +05:30 [INF] Executing database script: TeamMembers.sql
+2026-10-28 11:22:33.046 +05:30 [INF] Database script executed successfully: TeamMembers.sql
+2026-10-28 11:22:33.089 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 11:22:33.202 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 11:22:33.205 +05:30 [INF] Executing database script: Testimonials.sql
+2026-10-28 11:22:33.247 +05:30 [INF] Database script executed successfully: Testimonials.sql
+2026-10-28 11:22:34.894 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 11:22:35.502 +05:30 [INF] Now listening on: https://localhost:7082
+2026-10-28 11:22:35.506 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 11:22:35.710 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 11:22:35.711 +05:30 [INF] Hosting environment: Development
+2026-10-28 11:22:35.712 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-10-28 11:22:37.861 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-10-28 11:22:38.945 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 1099.9641ms
+2026-10-28 11:22:39.027 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-10-28 11:22:39.073 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-10-28 11:22:39.027 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-10-28 11:22:39.027 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-28 11:22:39.082 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-10-28 11:22:39.098 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-10-28 11:22:39.126 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-10-28 11:22:39.602 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 554.9371ms
+2026-10-28 11:22:39.602 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 574.6626ms
+2026-10-28 11:22:39.607 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 579.4704ms
+2026-10-28 11:22:39.768 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 686.5038ms
+2026-10-28 11:22:39.760 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 661.5951ms
+2026-10-28 11:22:39.654 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 627.6328ms
+2026-10-28 11:22:40.107 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 981.4864ms
+2026-10-28 11:22:40.219 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-10-28 11:22:40.481 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 261.3298ms
+2026-10-28 11:23:29.517 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 11:23:30.843 +05:30 [INF] CORS policy execution successful.
+2026-10-28 11:23:37.570 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 11:23:37.902 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 11:23:41.926 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 11:23:42.036 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 4108.8463ms
+2026-10-28 11:23:42.145 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 11:23:42.318 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 12870.36ms
+2026-10-28 11:25:21.244 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/TeamMembers - multipart/form-data; boundary=----WebKitFormBoundaryMZGEyvpXlifV6uqG 4922
+2026-10-28 11:25:21.476 +05:30 [INF] CORS policy execution successful.
+2026-10-28 11:25:22.800 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.TeamMembersController.Create (Nexviron.API)'
+2026-10-28 11:25:23.024 +05:30 [INF] Route matched with {action = "Create", controller = "TeamMembers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.TeamMembers.DTOs.TeamMemberCreateDto) on controller Nexviron.API.Controllers.TeamMembersController (Nexviron.API).
+2026-10-28 11:25:23.659 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-10-28 11:25:23.956 +05:30 [INF] Executed action Nexviron.API.Controllers.TeamMembersController.Create (Nexviron.API) in 914.446ms
+2026-10-28 11:25:23.963 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.TeamMembersController.Create (Nexviron.API)'
+2026-10-28 11:25:23.978 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/TeamMembers - 400 null application/problem+json; charset=utf-8 2794.8752ms
+2026-10-28 11:25:45.243 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/TeamMembers - multipart/form-data; boundary=----WebKitFormBoundaryMUnvXWrT382KEtav 4920
+2026-10-28 11:25:45.551 +05:30 [INF] CORS policy execution successful.
+2026-10-28 11:25:45.615 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.TeamMembersController.Create (Nexviron.API)'
+2026-10-28 11:25:45.621 +05:30 [INF] Route matched with {action = "Create", controller = "TeamMembers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.TeamMembers.DTOs.TeamMemberCreateDto) on controller Nexviron.API.Controllers.TeamMembersController (Nexviron.API).
+2026-10-28 11:25:49.160 +05:30 [INF] Team member created. ID: 1
+2026-10-28 11:25:49.168 +05:30 [INF] Team member created. ID: 1
+2026-10-28 11:25:49.194 +05:30 [INF] Executing CreatedAtActionResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[Nexviron.Application.TeamMembers.DTOs.TeamMemberResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-10-28 11:25:49.503 +05:30 [INF] Executed action Nexviron.API.Controllers.TeamMembersController.Create (Nexviron.API) in 3880.0279ms
+2026-10-28 11:25:49.558 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.TeamMembersController.Create (Nexviron.API)'
+2026-10-28 11:25:49.605 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/TeamMembers - 201 null application/json; charset=utf-8 4387.6615ms
+2026-10-28 12:00:18.719 +05:30 [INF] Executing database script: Enquiries.sql
+2026-10-28 12:00:18.949 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-10-28 12:00:18.959 +05:30 [INF] Executing database script: JobApplications.sql
+2026-10-28 12:00:19.365 +05:30 [INF] Database script executed successfully: JobApplications.sql
+2026-10-28 12:00:19.374 +05:30 [INF] Executing database script: JobPositions.sql
+2026-10-28 12:00:19.526 +05:30 [INF] Database script executed successfully: JobPositions.sql
+2026-10-28 12:00:19.538 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 12:00:19.594 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 12:00:19.595 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 12:00:19.867 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 12:00:19.868 +05:30 [INF] Executing database script: TeamMembers.sql
+2026-10-28 12:00:19.910 +05:30 [INF] Database script executed successfully: TeamMembers.sql
+2026-10-28 12:00:19.912 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 12:00:19.975 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 12:00:19.976 +05:30 [INF] Executing database script: Testimonials.sql
+2026-10-28 12:00:19.993 +05:30 [INF] Database script executed successfully: Testimonials.sql
+2026-10-28 12:00:21.764 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 12:00:22.880 +05:30 [INF] Now listening on: https://localhost:7082
+2026-10-28 12:00:22.887 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 12:00:23.059 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 12:00:23.065 +05:30 [INF] Hosting environment: Development
+2026-10-28 12:00:23.066 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-10-28 12:00:25.359 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-10-28 12:00:26.235 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 906.5776ms
+2026-10-28 12:00:26.464 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-28 12:00:26.523 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-10-28 12:00:26.487 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-10-28 12:00:26.463 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-10-28 12:00:26.553 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-10-28 12:00:26.558 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-10-28 12:00:26.657 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 133.3456ms
+2026-10-28 12:00:26.777 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-10-28 12:00:26.931 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 467.6798ms
+2026-10-28 12:00:29.012 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 2549.2132ms
+2026-10-28 12:00:29.016 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 2457.0836ms
+2026-10-28 12:00:29.016 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 2539.7403ms
+2026-10-28 12:00:29.050 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 2558.992ms
+2026-10-28 12:00:29.144 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 2366.4184ms
+2026-10-28 12:00:29.584 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-10-28 12:00:30.123 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 538.7434ms
+2026-10-28 12:03:01.276 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 12:03:01.579 +05:30 [INF] CORS policy execution successful.
+2026-10-28 12:03:06.223 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 12:03:06.734 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 12:03:10.666 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 12:03:10.840 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 3846.8486ms
+2026-10-28 12:03:10.857 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 12:03:10.908 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 9673.7405ms
+2026-10-28 12:03:30.299 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 12:03:30.365 +05:30 [INF] CORS policy execution successful.
+2026-10-28 12:03:30.393 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 12:03:30.417 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 12:03:31.474 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 12:03:31.487 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 1054.7629ms
+2026-10-28 12:03:31.652 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 12:03:31.664 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 1372.4933ms
+2026-10-28 12:04:41.983 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/JobApplications - multipart/form-data; boundary=----WebKitFormBoundaryKB9gwJeQGHJmI2s2 1026800
+2026-10-28 12:04:42.087 +05:30 [INF] CORS policy execution successful.
+2026-10-28 12:04:43.573 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.JobApplicationsController.Create (Nexviron.API)'
+2026-10-28 12:04:43.776 +05:30 [INF] Route matched with {action = "Create", controller = "JobApplications"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.JobApplications.DTOs.JobApplicationCreateDto) on controller Nexviron.API.Controllers.JobApplicationsController (Nexviron.API).
+2026-10-28 12:05:29.752 +05:30 [INF] Executing database script: Enquiries.sql
+2026-10-28 12:05:30.118 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-10-28 12:05:30.150 +05:30 [INF] Executing database script: JobApplications.sql
+2026-10-28 12:05:30.228 +05:30 [INF] Database script executed successfully: JobApplications.sql
+2026-10-28 12:05:30.248 +05:30 [INF] Executing database script: JobPositions.sql
+2026-10-28 12:05:30.309 +05:30 [INF] Database script executed successfully: JobPositions.sql
+2026-10-28 12:05:30.343 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 12:05:30.418 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 12:05:30.422 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 12:05:30.467 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 12:05:30.472 +05:30 [INF] Executing database script: TeamMembers.sql
+2026-10-28 12:05:30.485 +05:30 [INF] Database script executed successfully: TeamMembers.sql
+2026-10-28 12:05:30.490 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 12:05:30.555 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 12:05:30.607 +05:30 [INF] Executing database script: Testimonials.sql
+2026-10-28 12:05:30.705 +05:30 [INF] Database script executed successfully: Testimonials.sql
+2026-10-28 12:05:32.361 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 12:05:33.199 +05:30 [INF] Now listening on: https://localhost:7082
+2026-10-28 12:05:33.207 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 12:05:33.405 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 12:05:33.410 +05:30 [INF] Hosting environment: Development
+2026-10-28 12:05:33.423 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
+2026-10-28 12:05:34.914 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.html - null null
+2026-10-28 12:05:36.507 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.html - 304 null null 1728.8362ms
+2026-10-28 12:05:36.579 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.css - null null
+2026-10-28 12:05:36.613 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/index.js - null null
+2026-10-28 12:05:36.581 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - null null
+2026-10-28 12:05:36.579 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - null null
+2026-10-28 12:05:36.579 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - null null
+2026-10-28 12:05:36.616 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - null null
+2026-10-28 12:05:36.679 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.js - 304 null null 91.6134ms
+2026-10-28 12:05:36.625 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/_vs/browserLink - null null
+2026-10-28 12:05:36.712 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-standalone-preset.js - 304 null null 133.3019ms
+2026-10-28 12:05:36.712 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/index.css - 304 null null 133.4229ms
+2026-10-28 12:05:36.722 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_framework/aspnetcore-browser-refresh.js - 200 14929 application/javascript; charset=utf-8 142.5664ms
+2026-10-28 12:05:36.712 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui.css - 304 null null 133.4187ms
+2026-10-28 12:05:36.723 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/swagger-ui-bundle.js - 304 null null 107.591ms
+2026-10-28 12:05:36.939 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/_vs/browserLink - 200 null text/javascript; charset=UTF-8 314.2461ms
+2026-10-28 12:05:37.231 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - null null
+2026-10-28 12:05:37.971 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7082/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 740.7863ms
+2026-10-28 12:21:10.500 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/Auth/login - application/json 62
+2026-10-28 12:21:10.911 +05:30 [INF] CORS policy execution successful.
+2026-10-28 12:21:11.372 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 12:21:11.646 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Nexviron.Application.Authentication.DTOs.LoginRequest) on controller Nexviron.API.Controllers.AuthController (Nexviron.API).
+2026-10-28 12:21:13.905 +05:30 [INF] Executing OkObjectResult, writing value of type 'Nexviron.Application.Authentication.DTOs.AuthResponse'.
+2026-10-28 12:21:13.980 +05:30 [INF] Executed action Nexviron.API.Controllers.AuthController.Login (Nexviron.API) in 2310.9714ms
+2026-10-28 12:21:13.997 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.AuthController.Login (Nexviron.API)'
+2026-10-28 12:21:14.035 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/Auth/login - 200 null application/json; charset=utf-8 3563.2732ms
+2026-10-28 12:22:42.256 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/JobPositions - application/json 347
+2026-10-28 12:22:42.482 +05:30 [INF] CORS policy execution successful.
+2026-10-28 12:22:45.283 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.JobPositionsController.Create (Nexviron.API)'
+2026-10-28 12:22:45.590 +05:30 [INF] Route matched with {action = "Create", controller = "JobPositions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.JobPositions.DTOs.JobPositionCreateDto) on controller Nexviron.API.Controllers.JobPositionsController (Nexviron.API).
+2026-10-28 12:22:51.124 +05:30 [INF] Job position created: 1
+2026-10-28 12:22:51.147 +05:30 [INF] Executing CreatedAtActionResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[Nexviron.Application.JobPositions.DTOs.JobPositionResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-10-28 12:22:51.354 +05:30 [INF] Executed action Nexviron.API.Controllers.JobPositionsController.Create (Nexviron.API) in 5735.9547ms
+2026-10-28 12:22:51.397 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.JobPositionsController.Create (Nexviron.API)'
+2026-10-28 12:22:51.499 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/JobPositions - 201 null application/json; charset=utf-8 9376.2344ms
+2026-10-28 12:23:27.323 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/JobApplications - multipart/form-data; boundary=----WebKitFormBoundaryAJwBrSdAgPU68hJB 4689
+2026-10-28 12:23:27.388 +05:30 [INF] CORS policy execution successful.
+2026-10-28 12:23:27.476 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.JobApplicationsController.Create (Nexviron.API)'
+2026-10-28 12:23:27.600 +05:30 [INF] Route matched with {action = "Create", controller = "JobApplications"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.JobApplications.DTOs.JobApplicationCreateDto) on controller Nexviron.API.Controllers.JobApplicationsController (Nexviron.API).
+2026-10-28 12:23:38.480 +05:30 [INF] Executed action Nexviron.API.Controllers.JobApplicationsController.Create (Nexviron.API) in 10870.5134ms
+2026-10-28 12:23:38.485 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.JobApplicationsController.Create (Nexviron.API)'
+2026-10-28 12:23:38.513 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Only PDF, DOC and DOCX resumes are allowed.
+   at Nexviron.Infrastructure.Services.JobApplicationService.CreateAsync(JobApplicationCreateDto dto) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Services\JobApplicationService.cs:line 69
+   at Nexviron.API.Controllers.JobApplicationsController.Create(JobApplicationCreateDto dto) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Controllers\JobApplicationsController.cs:line 27
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-10-28 12:23:41.514 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/JobApplications - 500 null text/plain; charset=utf-8 14204.4092ms
+2026-10-28 12:24:06.887 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7082/api/JobApplications - multipart/form-data; boundary=----WebKitFormBoundaryiiaNQkHLHTkSnojF 64506
+2026-10-28 12:24:06.946 +05:30 [INF] CORS policy execution successful.
+2026-10-28 12:24:07.000 +05:30 [INF] Executing endpoint 'Nexviron.API.Controllers.JobApplicationsController.Create (Nexviron.API)'
+2026-10-28 12:24:07.028 +05:30 [INF] Route matched with {action = "Create", controller = "JobApplications"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Nexviron.Application.JobApplications.DTOs.JobApplicationCreateDto) on controller Nexviron.API.Controllers.JobApplicationsController (Nexviron.API).
+2026-10-28 12:24:07.803 +05:30 [INF] Job application received. ID: 1
+2026-10-28 12:24:07.827 +05:30 [INF] Executing ObjectResult, writing value of type 'Nexviron.Application.DTOs.ApiResponse`1[[Nexviron.Application.JobApplications.DTOs.JobApplicationResponseDto, Nexviron.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-10-28 12:24:07.895 +05:30 [INF] Executed action Nexviron.API.Controllers.JobApplicationsController.Create (Nexviron.API) in 850.5439ms
+2026-10-28 12:24:07.903 +05:30 [INF] Executed endpoint 'Nexviron.API.Controllers.JobApplicationsController.Create (Nexviron.API)'
+2026-10-28 12:24:07.906 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7082/api/JobApplications - 201 null application/json; charset=utf-8 1033.8927ms
+2026-10-28 19:40:52.056 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+System.InvalidOperationException: The entity type 'SiteSetting' requires a primary key to be defined. If you intended to use a keyless entity type, call 'HasNoKey' in 'OnModelCreating'. For more information on keyless entity types, see https://go.microsoft.com/fwlink/?linkid=2141943.
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.ValidateNonNullPrimaryKeys(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.RelationalModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.SqlServer.Infrastructure.Internal.SqlServerModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelRuntimeInitializer.Initialize(IModel model, Boolean designTime, IDiagnosticsLogger`1 validationLogger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.CreateModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.GetModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.CreateModel(Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.get_Model()
+   at Microsoft.EntityFrameworkCore.Infrastructure.EntityFrameworkServicesBuilder.<>c.<TryAddCoreServices>b__8_4(IServiceProvider p)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetMigrations(DatabaseFacade databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 27
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+2026-10-28 19:42:08.463 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+System.InvalidOperationException: The entity type 'SiteSetting' requires a primary key to be defined. If you intended to use a keyless entity type, call 'HasNoKey' in 'OnModelCreating'. For more information on keyless entity types, see https://go.microsoft.com/fwlink/?linkid=2141943.
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.ValidateNonNullPrimaryKeys(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.RelationalModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.SqlServer.Infrastructure.Internal.SqlServerModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelRuntimeInitializer.Initialize(IModel model, Boolean designTime, IDiagnosticsLogger`1 validationLogger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.CreateModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.GetModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.CreateModel(Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.get_Model()
+   at Microsoft.EntityFrameworkCore.Infrastructure.EntityFrameworkServicesBuilder.<>c.<TryAddCoreServices>b__8_4(IServiceProvider p)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetMigrations(DatabaseFacade databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 27
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+2026-10-28 19:42:52.970 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+System.InvalidOperationException: The entity type 'SiteSetting' requires a primary key to be defined. If you intended to use a keyless entity type, call 'HasNoKey' in 'OnModelCreating'. For more information on keyless entity types, see https://go.microsoft.com/fwlink/?linkid=2141943.
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.ValidateNonNullPrimaryKeys(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.RelationalModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.SqlServer.Infrastructure.Internal.SqlServerModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelRuntimeInitializer.Initialize(IModel model, Boolean designTime, IDiagnosticsLogger`1 validationLogger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.CreateModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.GetModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.CreateModel(Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.get_Model()
+   at Microsoft.EntityFrameworkCore.Infrastructure.EntityFrameworkServicesBuilder.<>c.<TryAddCoreServices>b__8_4(IServiceProvider p)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetMigrations(DatabaseFacade databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 27
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+2026-10-28 19:43:15.860 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+System.InvalidOperationException: The entity type 'SiteSetting' requires a primary key to be defined. If you intended to use a keyless entity type, call 'HasNoKey' in 'OnModelCreating'. For more information on keyless entity types, see https://go.microsoft.com/fwlink/?linkid=2141943.
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.ValidateNonNullPrimaryKeys(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.RelationalModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.SqlServer.Infrastructure.Internal.SqlServerModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelRuntimeInitializer.Initialize(IModel model, Boolean designTime, IDiagnosticsLogger`1 validationLogger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.CreateModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.GetModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.CreateModel(Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.get_Model()
+   at Microsoft.EntityFrameworkCore.Infrastructure.EntityFrameworkServicesBuilder.<>c.<TryAddCoreServices>b__8_4(IServiceProvider p)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetMigrations(DatabaseFacade databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 27
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+2026-10-28 19:45:11.355 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+System.InvalidOperationException: The entity type 'SiteSetting' requires a primary key to be defined. If you intended to use a keyless entity type, call 'HasNoKey' in 'OnModelCreating'. For more information on keyless entity types, see https://go.microsoft.com/fwlink/?linkid=2141943.
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.ValidateNonNullPrimaryKeys(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.RelationalModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.SqlServer.Infrastructure.Internal.SqlServerModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelRuntimeInitializer.Initialize(IModel model, Boolean designTime, IDiagnosticsLogger`1 validationLogger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.CreateModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.GetModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.CreateModel(Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.get_Model()
+   at Microsoft.EntityFrameworkCore.Infrastructure.EntityFrameworkServicesBuilder.<>c.<TryAddCoreServices>b__8_4(IServiceProvider p)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetMigrations(DatabaseFacade databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 27
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+2026-10-28 19:49:19.338 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+System.InvalidOperationException: The entity type 'SiteSetting' requires a primary key to be defined. If you intended to use a keyless entity type, call 'HasNoKey' in 'OnModelCreating'. For more information on keyless entity types, see https://go.microsoft.com/fwlink/?linkid=2141943.
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.ValidateNonNullPrimaryKeys(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.RelationalModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.SqlServer.Infrastructure.Internal.SqlServerModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelRuntimeInitializer.Initialize(IModel model, Boolean designTime, IDiagnosticsLogger`1 validationLogger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.CreateModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.GetModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.CreateModel(Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.get_Model()
+   at Microsoft.EntityFrameworkCore.Infrastructure.EntityFrameworkServicesBuilder.<>c.<TryAddCoreServices>b__8_4(IServiceProvider p)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetMigrations(DatabaseFacade databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 27
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+2026-10-28 19:52:14.660 +05:30 [FTL] Nexviron Technologies API terminated unexpectedly.
+System.InvalidOperationException: The entity type 'SiteSetting' requires a primary key to be defined. If you intended to use a keyless entity type, call 'HasNoKey' in 'OnModelCreating'. For more information on keyless entity types, see https://go.microsoft.com/fwlink/?linkid=2141943.
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.ValidateNonNullPrimaryKeys(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.RelationalModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.SqlServer.Infrastructure.Internal.SqlServerModelValidator.Validate(IModel model, IDiagnosticsLogger`1 logger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelRuntimeInitializer.Initialize(IModel model, Boolean designTime, IDiagnosticsLogger`1 validationLogger)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.CreateModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Infrastructure.ModelSource.GetModel(DbContext context, ModelCreationDependencies modelCreationDependencies, Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.CreateModel(Boolean designTime)
+   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.get_Model()
+   at Microsoft.EntityFrameworkCore.Infrastructure.EntityFrameworkServicesBuilder.<>c.<TryAddCoreServices>b__8_4(IServiceProvider p)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>.get_Instance()
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetMigrations(DatabaseFacade databaseFacade)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Nexviron.Infrastructure.Persistence.DatabaseInitializer.InitializeAsync(IServiceProvider serviceProvider) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.Infrastructure\Seeder\DatabaseInitializer.cs:line 27
+   at Program.<Main>$(String[] args) in D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API\Program.cs:line 139
+2026-10-28 19:56:02.017 +05:30 [INF] Executing database script: BusinessProfile.sql
+2026-10-28 19:56:02.442 +05:30 [INF] Database script executed successfully: BusinessProfile.sql
+2026-10-28 19:56:02.443 +05:30 [INF] Executing database script: Enquiries.sql
+2026-10-28 19:56:02.504 +05:30 [INF] Database script executed successfully: Enquiries.sql
+2026-10-28 19:56:02.506 +05:30 [INF] Executing database script: JobApplications.sql
+2026-10-28 19:56:02.551 +05:30 [INF] Database script executed successfully: JobApplications.sql
+2026-10-28 19:56:02.553 +05:30 [INF] Executing database script: JobPositions.sql
+2026-10-28 19:56:02.586 +05:30 [INF] Database script executed successfully: JobPositions.sql
+2026-10-28 19:56:02.589 +05:30 [INF] Executing database script: Projects.sql
+2026-10-28 19:56:02.647 +05:30 [INF] Database script executed successfully: Projects.sql
+2026-10-28 19:56:02.649 +05:30 [INF] Executing database script: Services.sql
+2026-10-28 19:56:02.685 +05:30 [INF] Database script executed successfully: Services.sql
+2026-10-28 19:56:02.687 +05:30 [INF] Executing database script: SiteSettings.sql
+2026-10-28 19:56:02.748 +05:30 [INF] Database script executed successfully: SiteSettings.sql
+2026-10-28 19:56:02.751 +05:30 [INF] Executing database script: TeamMembers.sql
+2026-10-28 19:56:02.780 +05:30 [INF] Database script executed successfully: TeamMembers.sql
+2026-10-28 19:56:02.783 +05:30 [INF] Executing database script: Technologies.sql
+2026-10-28 19:56:02.860 +05:30 [INF] Database script executed successfully: Technologies.sql
+2026-10-28 19:56:02.864 +05:30 [INF] Executing database script: Testimonials.sql
+2026-10-28 19:56:02.900 +05:30 [INF] Database script executed successfully: Testimonials.sql
+2026-10-28 19:56:04.151 +05:30 [INF] User profile is available. Using 'C:\Users\kalel\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-28 19:56:04.470 +05:30 [INF] Now listening on: http://localhost:5129
+2026-10-28 19:56:04.474 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-28 19:56:04.477 +05:30 [INF] Hosting environment: Development
+2026-10-28 19:56:04.478 +05:30 [INF] Content root path: D:\Personal Projects\Nexviron_Technologies_Folder_Structure\Nexviron_Technologies\backend\src\Nexviron.API
